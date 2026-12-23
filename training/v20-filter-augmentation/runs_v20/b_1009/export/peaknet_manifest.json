@@ -1,0 +1,333 @@
+{
+  "source": "v19 B1009 continued QAT, PeakNet v20 filter augmentation",
+  "status": "experimental; requires exactness and independent validation",
+  "model": "six Conv1D, implemented as 1xK Conv2D, CHW",
+  "input_shape": [
+    1,
+    1,
+    256
+  ],
+  "output_shape": [
+    2,
+    1,
+    256
+  ],
+  "input_preprocess": "-raw IR; z score within each 256-sample window",
+  "output_semantics": "raw INT8 logits for systolic,diastolic; NO SIGMOID",
+  "input_scale": 0.04900991334689883,
+  "output_scale": 0.13460579519196755,
+  "calibration": [
+    {
+      "name": "input",
+      "p_abs": 5.186882495880127,
+      "max_abs": 5.402719974517822,
+      "scale": 0.04900991334689883
+    },
+    {
+      "name": "conv1",
+      "p_abs": 4.088723659515381,
+      "max_abs": 6.426060199737549,
+      "scale": 0.05161087719474252
+    },
+    {
+      "name": "conv2",
+      "p_abs": 5.677057266235352,
+      "max_abs": 8.7098970413208,
+      "scale": 0.06995350379643478
+    },
+    {
+      "name": "conv3",
+      "p_abs": 8.101784706115723,
+      "max_abs": 12.521851539611816,
+      "scale": 0.1005692013417642
+    },
+    {
+      "name": "conv4",
+      "p_abs": 14.509957313537598,
+      "max_abs": 22.72920036315918,
+      "scale": 0.18254948323167214
+    },
+    {
+      "name": "conv5",
+      "p_abs": 13.244495391845703,
+      "max_abs": 16.5479793548584,
+      "scale": 0.1329050310390202
+    },
+    {
+      "name": "conv6",
+      "p_abs": 14.245779991149902,
+      "max_abs": 15.850695610046387,
+      "scale": 0.13460579519196755
+    }
+  ],
+  "metrics": {
+    "arm": "b",
+    "seed": 1009,
+    "batch_mix": [
+      18,
+      6,
+      8
+    ],
+    "filter_probability": 0.1,
+    "actual_filter_fraction": 0.0978515625,
+    "exposure": {
+      "synthetic": {
+        "draws": 8640,
+        "requested": 841,
+        "applied": 814,
+        "raw_fallback": 27,
+        "by_filter": {
+          "lp10": 32,
+          "lp15": 45,
+          "lp20": 47,
+          "hp01": 135,
+          "hp03": 126,
+          "hp05": 105,
+          "bp01_10": 35,
+          "bp03_15": 33,
+          "bp05_20": 44,
+          "sg5": 84,
+          "sg7": 64,
+          "sg9": 64
+        }
+      },
+      "max30102": {
+        "draws": 2880,
+        "requested": 304,
+        "applied": 304,
+        "raw_fallback": 0,
+        "by_filter": {
+          "lp10": 25,
+          "lp15": 16,
+          "lp20": 30,
+          "hp01": 36,
+          "hp03": 39,
+          "hp05": 35,
+          "bp01_10": 15,
+          "bp03_15": 21,
+          "bp05_20": 20,
+          "sg5": 22,
+          "sg7": 23,
+          "sg9": 22
+        }
+      },
+      "ppgbp": {
+        "draws": 3840,
+        "requested": 385,
+        "applied": 385,
+        "raw_fallback": 0,
+        "by_filter": {
+          "lp10": 30,
+          "lp15": 31,
+          "lp20": 30,
+          "hp01": 39,
+          "hp03": 27,
+          "hp05": 36,
+          "bp01_10": 30,
+          "bp03_15": 28,
+          "bp05_20": 29,
+          "sg5": 35,
+          "sg7": 31,
+          "sg9": 39
+        }
+      }
+    },
+    "epochs": 10,
+    "steps": 48,
+    "best_epoch": 9,
+    "baseline": {
+      "synthetic_S_bce": 0.5273758769035339,
+      "synthetic_D_bce": 0.6029641628265381,
+      "synthetic_S_tp": 861,
+      "synthetic_S_fp": 87,
+      "synthetic_S_fn": 40,
+      "synthetic_S_f1": 0.9313142239048134,
+      "synthetic_S_mae_ms": 5.923344947735192,
+      "synthetic_D_tp": 400,
+      "synthetic_D_fp": 152,
+      "synthetic_D_fn": 121,
+      "synthetic_D_f1": 0.7455731593662628,
+      "synthetic_D_mae_ms": 19.35,
+      "synthetic_noise_S_fp_per_min": 10.624999999999993,
+      "real_dev_S_bce": 0.448767751455307,
+      "real_dev_D_bce": 0.24062639474868774,
+      "real_dev_S_tp": 46,
+      "real_dev_S_fp": 0,
+      "real_dev_S_fn": 0,
+      "real_dev_S_f1": 1.0,
+      "real_dev_S_mae_ms": 11.956521739130435,
+      "real_dev_D_tp": 7,
+      "real_dev_D_fp": 31,
+      "real_dev_D_fn": 0,
+      "real_dev_D_f1": 0.3111111111111111,
+      "real_dev_D_mae_ms": 12.857142857142858,
+      "ppgbp_S_bce": 1.4950400590896606,
+      "ppgbp_S_ref_hits": 18,
+      "ppgbp_S_ref_total": 18,
+      "ppgbp_S_mae_ms": 6.666666666666667
+    },
+    "v18": {
+      "synthetic_S_bce": 0.5245550274848938,
+      "synthetic_D_bce": 0.6003891229629517,
+      "synthetic_S_tp": 860,
+      "synthetic_S_fp": 85,
+      "synthetic_S_fn": 41,
+      "synthetic_S_f1": 0.9317443120260022,
+      "synthetic_S_mae_ms": 6.104651162790698,
+      "synthetic_D_tp": 399,
+      "synthetic_D_fp": 171,
+      "synthetic_D_fn": 122,
+      "synthetic_D_f1": 0.7314390467461045,
+      "synthetic_D_mae_ms": 19.3734335839599,
+      "synthetic_noise_S_fp_per_min": 10.624999999999993,
+      "real_dev_S_bce": 0.5028788447380066,
+      "real_dev_D_bce": 0.2795202136039734,
+      "real_dev_S_tp": 45,
+      "real_dev_S_fp": 1,
+      "real_dev_S_fn": 1,
+      "real_dev_S_f1": 0.9782608695652174,
+      "real_dev_S_mae_ms": 17.11111111111111,
+      "real_dev_D_tp": 5,
+      "real_dev_D_fp": 30,
+      "real_dev_D_fn": 2,
+      "real_dev_D_f1": 0.23809523809523808,
+      "real_dev_D_mae_ms": 12.0,
+      "ppgbp_S_bce": 1.5662400722503662,
+      "ppgbp_S_ref_hits": 18,
+      "ppgbp_S_ref_total": 18,
+      "ppgbp_S_mae_ms": 7.222222222222222
+    },
+    "best": {
+      "synthetic_S_bce": 0.5274941921234131,
+      "synthetic_D_bce": 0.5992181301116943,
+      "synthetic_S_tp": 865,
+      "synthetic_S_fp": 83,
+      "synthetic_S_fn": 36,
+      "synthetic_S_f1": 0.9356408869659275,
+      "synthetic_S_mae_ms": 6.173410404624278,
+      "synthetic_D_tp": 406,
+      "synthetic_D_fp": 154,
+      "synthetic_D_fn": 115,
+      "synthetic_D_f1": 0.7511563367252544,
+      "synthetic_D_mae_ms": 20.147783251231527,
+      "synthetic_noise_S_fp_per_min": 11.874999999999993,
+      "real_dev_S_bce": 0.43688902258872986,
+      "real_dev_D_bce": 0.23469562828540802,
+      "real_dev_S_tp": 46,
+      "real_dev_S_fp": 0,
+      "real_dev_S_fn": 0,
+      "real_dev_S_f1": 1.0,
+      "real_dev_S_mae_ms": 11.521739130434783,
+      "real_dev_D_tp": 7,
+      "real_dev_D_fp": 31,
+      "real_dev_D_fn": 0,
+      "real_dev_D_f1": 0.3111111111111111,
+      "real_dev_D_mae_ms": 8.571428571428571,
+      "ppgbp_S_bce": 1.4787613153457642,
+      "ppgbp_S_ref_hits": 18,
+      "ppgbp_S_ref_total": 18,
+      "ppgbp_S_mae_ms": 3.888888888888889
+    },
+    "best_score": 0.9868529658843199,
+    "checkpoint_sha256": "2d5e797eadbdfa6acd76b84a40afea892d67f0e4d8a15a1a40052b3c6c73c200"
+  },
+  "parameter_bytes": 10304,
+  "activation_estimate": "measure actual arena_bytes() using C++ host test",
+  "golden_names": [
+    "notebook_fp32_golden_input",
+    "synthetic_0",
+    "synthetic_1"
+  ],
+  "layers": [
+    {
+      "name": "conv1",
+      "weight_shape": [
+        8,
+        1,
+        15
+      ],
+      "weights": 120,
+      "outputs": 8,
+      "multiplier": 2126462830,
+      "shift": -8,
+      "weight_scale": 0.004073289435679518,
+      "input_scale": 0.04900991334689883,
+      "output_scale": 0.05161087719474252
+    },
+    {
+      "name": "conv2",
+      "weight_shape": [
+        16,
+        8,
+        15
+      ],
+      "weights": 1920,
+      "outputs": 16,
+      "multiplier": 1385445280,
+      "shift": -7,
+      "weight_scale": 0.006831526756286621,
+      "input_scale": 0.05161087719474252,
+      "output_scale": 0.06995350379643478
+    },
+    {
+      "name": "conv3",
+      "weight_shape": [
+        16,
+        16,
+        15
+      ],
+      "weights": 3840,
+      "outputs": 16,
+      "multiplier": 1202073160,
+      "shift": -7,
+      "weight_scale": 0.006287045366182102,
+      "input_scale": 0.06995350379643478,
+      "output_scale": 0.1005692013417642
+    },
+    {
+      "name": "conv4",
+      "weight_shape": [
+        16,
+        16,
+        15
+      ],
+      "weights": 3840,
+      "outputs": 16,
+      "multiplier": 1732828356,
+      "shift": -8,
+      "weight_scale": 0.0057213869620495895,
+      "input_scale": 0.1005692013417642,
+      "output_scale": 0.18254948323167214
+    },
+    {
+      "name": "conv5",
+      "weight_shape": [
+        16,
+        16,
+        1
+      ],
+      "weights": 256,
+      "outputs": 16,
+      "multiplier": 1671099572,
+      "shift": -6,
+      "weight_scale": 0.00885224248480609,
+      "input_scale": 0.18254948323167214,
+      "output_scale": 0.1329050310390202
+    },
+    {
+      "name": "conv6",
+      "weight_shape": [
+        2,
+        16,
+        1
+      ],
+      "weights": 32,
+      "outputs": 2,
+      "multiplier": 1973284260,
+      "shift": -7,
+      "weight_scale": 0.007270631827707366,
+      "input_scale": 0.1329050310390202,
+      "output_scale": 0.13460579519196755
+    }
+  ]
+}

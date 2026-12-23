@@ -1,0 +1,7 @@
+REAL full-recording heldout= [np.str_('PPG0001.CSV'), np.str_('PPG0022.CSV'), np.str_('PPG0002.CSV'), np.str_('PPG0010.CSV'), np.str_('PPG0007.CSV'), 'PPG0031.CSV']
+Data: synthetic= 1800 real train= 147 real holdout= 42 total repeated= 2388
+BASELINE real {'windows': 42, 'weighted_bce': 0.42017555236816406, 'overlap': 0.05352361872792244, 'S_masked_BCE': np.float64(0.4870407886994191), 'D_masked_BCE': np.float64(0.347738160027398), 'S_supervised_windows': 39, 'D_supervised_windows': 36} synthetic {'windows': 600, 'weighted_bce': 0.5624722027778626, 'overlap': 0.030331325978040696, 'S_masked_BCE': np.float64(0.524555123647054), 'D_masked_BCE': np.float64(0.6003892596562703), 'S_supervised_windows': 600, 'D_supervised_windows': 600}
+EPOCH 1 train 0.57351 real D BCE 0.33413 real S BCE 0.47775 synth BCE 0.56346 sec 1.1
+EPOCH 2 train 0.57172 real D BCE 0.33017 real S BCE 0.47029 synth BCE 0.56181 sec 1.1
+EPOCH 3 train 0.56991 real D BCE 0.3218 real S BCE 0.46403 synth BCE 0.56269 sec 1.1
+DONE parameter_bytes 10304

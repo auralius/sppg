@@ -1,0 +1,380 @@
+{
+  "source": "peaknet_ppg.pt from user and ppg_peaknet notebook",
+  "status": "synthetic-QAT starter; NOT validated on annotated real pulse peaks",
+  "model": "six Conv1D, implemented as 1xK Conv2D, CHW",
+  "input_shape": [
+    1,
+    1,
+    256
+  ],
+  "output_shape": [
+    2,
+    1,
+    256
+  ],
+  "input_preprocess": "-raw IR; z score within each 256-sample window",
+  "output_semantics": "raw INT8 logits for systolic,diastolic; NO SIGMOID",
+  "input_scale": 0.04900991334689883,
+  "output_scale": 0.13330404326671688,
+  "calibration": [
+    {
+      "name": "input",
+      "p_abs": 5.186882495880127,
+      "max_abs": 5.402719974517822,
+      "scale": 0.04900991334689883
+    },
+    {
+      "name": "conv1",
+      "p_abs": 4.091029644012451,
+      "max_abs": 6.424380302429199,
+      "scale": 0.05159738510612428
+    },
+    {
+      "name": "conv2",
+      "p_abs": 5.692298889160156,
+      "max_abs": 8.714447975158691,
+      "scale": 0.06999005460363673
+    },
+    {
+      "name": "conv3",
+      "p_abs": 8.146736145019531,
+      "max_abs": 12.542251586914062,
+      "scale": 0.10073304424135704
+    },
+    {
+      "name": "conv4",
+      "p_abs": 14.369572639465332,
+      "max_abs": 22.669631958007812,
+      "scale": 0.18207105982022023
+    },
+    {
+      "name": "conv5",
+      "p_abs": 13.117229461669922,
+      "max_abs": 16.370868682861328,
+      "scale": 0.13148256737416184
+    },
+    {
+      "name": "conv6",
+      "p_abs": 14.108011245727539,
+      "max_abs": 15.674935340881348,
+      "scale": 0.13330404326671688
+    }
+  ],
+  "metrics": {
+    "experiment": "v15_negative_aware_plus_cross_class_exclusion",
+    "overlap_lambda": 0.2,
+    "guard_samples": 8,
+    "train_fingerprints": {
+      "train_X_sha256": "627f3be32ecec3b87a541794c8447958ac57b93396543b31d18ed0ac2fd1c90c",
+      "train_Y_sha256": "ab30db32fb866f95cd2b9059622bc89174db672cea4a15400c2e0ac08937349b",
+      "val_X_sha256": "9ff280c6caa3cf92a2e76003ae4fcd87a04971fa2f3db85a0f16f6b2c3b2f8a7",
+      "val_Y_sha256": "655d9a9141a8636fcd3be1028dd00405ca51e27508acb2795de8182aafb0545d"
+    },
+    "original_fp32_validation": {
+      "total": 0.6430001781402777,
+      "bce": 0.6268275843809048,
+      "overlap": 0.08086296879686415
+    },
+    "final_fp32_validation": {
+      "total": 0.5703366695316509,
+      "bce": 0.5621841256382565,
+      "overlap": 0.04076271946697185
+    },
+    "initial_qat_validation": {
+      "total": 0.5723273449049642,
+      "bce": 0.5640013671045502,
+      "overlap": 0.041629889002069834
+    },
+    "final_qat_validation": {
+      "total": 0.5681482359541891,
+      "bce": 0.5605507264472545,
+      "overlap": 0.03798754753467316
+    },
+    "train_windows": 1800,
+    "val_windows": 600,
+    "cases_train": {
+      "dual": 600,
+      "weak": 465,
+      "systolic_only": 525,
+      "noise_only": 210
+    },
+    "cases_val": {
+      "dual": 195,
+      "weak": 135,
+      "systolic_only": 195,
+      "noise_only": 75
+    },
+    "real_unlabelled_calibration_windows": 0,
+    "training_history": [
+      {
+        "stage": "FP32",
+        "epoch": 1,
+        "train_objective": 0.6325744962692261,
+        "val_objective": 0.5972471335111187,
+        "val_bce": 0.5866985256535312,
+        "val_overlap": 0.052743039287937186,
+        "by_case": {
+          "dual": 0.77538,
+          "weak": 0.7776,
+          "systolic_only": 0.39573,
+          "noise_only": 0.24904
+        }
+      },
+      {
+        "stage": "FP32",
+        "epoch": 2,
+        "train_objective": 0.6111173383394877,
+        "val_objective": 0.5870920668346807,
+        "val_bce": 0.5769335897018512,
+        "val_overlap": 0.050792385664147635,
+        "by_case": {
+          "dual": 0.77139,
+          "weak": 0.77243,
+          "systolic_only": 0.38602,
+          "noise_only": 0.21583
+        }
+      },
+      {
+        "stage": "FP32",
+        "epoch": 3,
+        "train_objective": 0.6021557137701247,
+        "val_objective": 0.5802484282390215,
+        "val_bce": 0.571102045054237,
+        "val_overlap": 0.04573191592392201,
+        "by_case": {
+          "dual": 0.77543,
+          "weak": 0.77905,
+          "systolic_only": 0.37126,
+          "noise_only": 0.18513
+        }
+      },
+      {
+        "stage": "FP32",
+        "epoch": 4,
+        "train_objective": 0.5962191075748867,
+        "val_objective": 0.5754612162974664,
+        "val_bce": 0.5666928321371476,
+        "val_overlap": 0.04384192080159361,
+        "by_case": {
+          "dual": 0.77351,
+          "weak": 0.77398,
+          "systolic_only": 0.36762,
+          "noise_only": 0.17343
+        }
+      },
+      {
+        "stage": "FP32",
+        "epoch": 5,
+        "train_objective": 0.591700229909685,
+        "val_objective": 0.5730214463393204,
+        "val_bce": 0.5650735388013224,
+        "val_overlap": 0.03973953768999006,
+        "by_case": {
+          "dual": 0.77998,
+          "weak": 0.78367,
+          "systolic_only": 0.35713,
+          "noise_only": 0.1535
+        }
+      },
+      {
+        "stage": "FP32",
+        "epoch": 6,
+        "train_objective": 0.5881163835525512,
+        "val_objective": 0.5703366695316509,
+        "val_bce": 0.5621841256382565,
+        "val_overlap": 0.04076271946697185,
+        "by_case": {
+          "dual": 0.77613,
+          "weak": 0.77797,
+          "systolic_only": 0.35788,
+          "noise_only": 0.14871
+        }
+      },
+      {
+        "stage": "QAT",
+        "epoch": 1,
+        "train_objective": 0.5888911332024468,
+        "val_objective": 0.5722655555132465,
+        "val_bce": 0.5645132130322357,
+        "val_overlap": 0.03876171240505452,
+        "by_case": {
+          "dual": 0.78405,
+          "weak": 0.78525,
+          "systolic_only": 0.35499,
+          "noise_only": 0.14115
+        }
+      },
+      {
+        "stage": "QAT",
+        "epoch": 2,
+        "train_objective": 0.5877962764104208,
+        "val_objective": 0.5715135866203346,
+        "val_bce": 0.5635010706819594,
+        "val_overlap": 0.040062579691875724,
+        "by_case": {
+          "dual": 0.77971,
+          "weak": 0.78402,
+          "systolic_only": 0.35689,
+          "noise_only": 0.14161
+        }
+      },
+      {
+        "stage": "QAT",
+        "epoch": 3,
+        "train_objective": 0.5859172807799445,
+        "val_objective": 0.5696771348739663,
+        "val_bce": 0.5618103318971892,
+        "val_overlap": 0.03933401488388578,
+        "by_case": {
+          "dual": 0.77804,
+          "weak": 0.78167,
+          "systolic_only": 0.35628,
+          "noise_only": 0.13824
+        }
+      },
+      {
+        "stage": "QAT",
+        "epoch": 4,
+        "train_objective": 0.5854724237653944,
+        "val_objective": 0.5688984036201922,
+        "val_bce": 0.5612387778609991,
+        "val_overlap": 0.03829812879596527,
+        "by_case": {
+          "dual": 0.78047,
+          "weak": 0.78057,
+          "systolic_only": 0.35395,
+          "noise_only": 0.1354
+        }
+      },
+      {
+        "stage": "QAT",
+        "epoch": 5,
+        "train_objective": 0.5842438854111566,
+        "val_objective": 0.5681482359541891,
+        "val_bce": 0.5605507264472545,
+        "val_overlap": 0.03798754753467316,
+        "by_case": {
+          "dual": 0.77831,
+          "weak": 0.78264,
+          "systolic_only": 0.35372,
+          "noise_only": 0.13235
+        }
+      },
+      {
+        "stage": "QAT",
+        "epoch": 6,
+        "train_objective": 0.5837985645400153,
+        "val_objective": 0.5693277758518234,
+        "val_bce": 0.5616501751417915,
+        "val_overlap": 0.038388003550159436,
+        "by_case": {
+          "dual": 0.78064,
+          "weak": 0.78624,
+          "systolic_only": 0.35294,
+          "noise_only": 0.13066
+        }
+      }
+    ],
+    "original_testvector_fp32_error": 4.470348358154297e-07,
+    "caution": "D is the generator second Gaussian center, not adjudicated physiological diastolic peak"
+  },
+  "parameter_bytes": 10304,
+  "activation_estimate": "measure actual arena_bytes() using C++ host test",
+  "golden_names": [
+    "notebook_fp32_golden_input",
+    "synthetic_0",
+    "synthetic_1"
+  ],
+  "layers": [
+    {
+      "name": "conv1",
+      "weight_shape": [
+        8,
+        1,
+        15
+      ],
+      "weights": 120,
+      "outputs": 8,
+      "multiplier": 2119334487,
+      "shift": -8,
+      "weight_scale": 0.004058573659010759,
+      "input_scale": 0.04900991334689883,
+      "output_scale": 0.05159738510612428
+    },
+    {
+      "name": "conv2",
+      "weight_shape": [
+        16,
+        8,
+        15
+      ],
+      "weights": 1920,
+      "outputs": 16,
+      "multiplier": 1381230497,
+      "shift": -7,
+      "weight_scale": 0.006816084460010679,
+      "input_scale": 0.05159738510612428,
+      "output_scale": 0.06999005460363673
+    },
+    {
+      "name": "conv3",
+      "weight_shape": [
+        16,
+        16,
+        15
+      ],
+      "weights": 3840,
+      "outputs": 16,
+      "multiplier": 1200991901,
+      "shift": -7,
+      "weight_scale": 0.006288337895250696,
+      "input_scale": 0.06999005460363673,
+      "output_scale": 0.10073304424135704
+    },
+    {
+      "name": "conv4",
+      "weight_shape": [
+        16,
+        16,
+        15
+      ],
+      "weights": 3840,
+      "outputs": 16,
+      "multiplier": 1742214918,
+      "shift": -8,
+      "weight_scale": 0.0057279716326495795,
+      "input_scale": 0.10073304424135704,
+      "output_scale": 0.18207105982022023
+    },
+    {
+      "name": "conv5",
+      "weight_shape": [
+        16,
+        16,
+        1
+      ],
+      "weights": 256,
+      "outputs": 16,
+      "multiplier": 1686824799,
+      "shift": -6,
+      "weight_scale": 0.008863135585634728,
+      "input_scale": 0.18207105982022023,
+      "output_scale": 0.13148256737416184
+    },
+    {
+      "name": "conv6",
+      "weight_shape": [
+        2,
+        16,
+        1
+      ],
+      "weights": 32,
+      "outputs": 2,
+      "multiplier": 1975128874,
+      "shift": -7,
+      "weight_scale": 0.007285020013493816,
+      "input_scale": 0.13148256737416184,
+      "output_scale": 0.13330404326671688
+    }
+  ]
+}

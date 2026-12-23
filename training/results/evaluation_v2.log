@@ -1,0 +1,75 @@
+[
+  {
+    "model": "real_finetuned",
+    "decoder": "guard80ms",
+    "TP": 10,
+    "FP": 30,
+    "FN": 5,
+    "precision": 0.25,
+    "recall": 0.6667,
+    "F1": 0.3636,
+    "ignored": 0,
+    "overlap": 0
+  },
+  {
+    "model": "real_finetuned",
+    "decoder": "raw",
+    "TP": 10,
+    "FP": 42,
+    "FN": 5,
+    "precision": 0.1923,
+    "recall": 0.6667,
+    "F1": 0.2985,
+    "ignored": 0,
+    "overlap": 12
+  },
+  {
+    "model": "real_finetuned_v2_candidate",
+    "decoder": "guard80ms",
+    "TP": 13,
+    "FP": 32,
+    "FN": 2,
+    "precision": 0.2889,
+    "recall": 0.8667,
+    "F1": 0.4333,
+    "ignored": 0,
+    "overlap": 0
+  },
+  {
+    "model": "real_finetuned_v2_candidate",
+    "decoder": "raw",
+    "TP": 13,
+    "FP": 38,
+    "FN": 2,
+    "precision": 0.2549,
+    "recall": 0.8667,
+    "F1": 0.3939,
+    "ignored": 0,
+    "overlap": 6
+  }
+]
+Breakdown:
+{'record': 'PPG0001.CSV', 'tp': 1, 'fp': 7, 'fn': 0, 'ignore': 0, 'n_truth': 1, 'd_events': 8, 'model': 'real_finetuned', 'decoder': 'raw', 'cross_overlap_d': 1}
+{'record': 'PPG0001.CSV', 'tp': 1, 'fp': 6, 'fn': 0, 'ignore': 0, 'n_truth': 1, 'd_events': 7, 'model': 'real_finetuned', 'decoder': 'guard80ms', 'cross_overlap_d': 0}
+{'record': 'PPG0022.CSV', 'tp': 2, 'fp': 8, 'fn': 0, 'ignore': 0, 'n_truth': 2, 'd_events': 10, 'model': 'real_finetuned', 'decoder': 'raw', 'cross_overlap_d': 0}
+{'record': 'PPG0022.CSV', 'tp': 2, 'fp': 8, 'fn': 0, 'ignore': 0, 'n_truth': 2, 'd_events': 10, 'model': 'real_finetuned', 'decoder': 'guard80ms', 'cross_overlap_d': 0}
+{'record': 'PPG0002.CSV', 'tp': 2, 'fp': 6, 'fn': 2, 'ignore': 0, 'n_truth': 4, 'd_events': 8, 'model': 'real_finetuned', 'decoder': 'raw', 'cross_overlap_d': 4}
+{'record': 'PPG0002.CSV', 'tp': 2, 'fp': 2, 'fn': 2, 'ignore': 0, 'n_truth': 4, 'd_events': 4, 'model': 'real_finetuned', 'decoder': 'guard80ms', 'cross_overlap_d': 0}
+{'record': 'PPG0010.CSV', 'tp': 0, 'fp': 7, 'fn': 0, 'ignore': 0, 'n_truth': 0, 'd_events': 7, 'model': 'real_finetuned', 'decoder': 'raw', 'cross_overlap_d': 0}
+{'record': 'PPG0010.CSV', 'tp': 0, 'fp': 7, 'fn': 0, 'ignore': 0, 'n_truth': 0, 'd_events': 7, 'model': 'real_finetuned', 'decoder': 'guard80ms', 'cross_overlap_d': 0}
+{'record': 'PPG0007.CSV', 'tp': 0, 'fp': 7, 'fn': 0, 'ignore': 0, 'n_truth': 0, 'd_events': 7, 'model': 'real_finetuned', 'decoder': 'raw', 'cross_overlap_d': 0}
+{'record': 'PPG0007.CSV', 'tp': 0, 'fp': 7, 'fn': 0, 'ignore': 0, 'n_truth': 0, 'd_events': 7, 'model': 'real_finetuned', 'decoder': 'guard80ms', 'cross_overlap_d': 0}
+{'record': 'PPG0031.CSV', 'tp': 5, 'fp': 7, 'fn': 3, 'ignore': 0, 'n_truth': 8, 'd_events': 12, 'model': 'real_finetuned', 'decoder': 'raw', 'cross_overlap_d': 7}
+{'record': 'PPG0031.CSV', 'tp': 5, 'fp': 0, 'fn': 3, 'ignore': 0, 'n_truth': 8, 'd_events': 5, 'model': 'real_finetuned', 'decoder': 'guard80ms', 'cross_overlap_d': 0}
+{'record': 'PPG0001.CSV', 'tp': 1, 'fp': 6, 'fn': 0, 'ignore': 0, 'n_truth': 1, 'd_events': 7, 'model': 'real_finetuned_v2_candidate', 'decoder': 'raw', 'cross_overlap_d': 0}
+{'record': 'PPG0001.CSV', 'tp': 1, 'fp': 6, 'fn': 0, 'ignore': 0, 'n_truth': 1, 'd_events': 7, 'model': 'real_finetuned_v2_candidate', 'decoder': 'guard80ms', 'cross_overlap_d': 0}
+{'record': 'PPG0022.CSV', 'tp': 2, 'fp': 8, 'fn': 0, 'ignore': 0, 'n_truth': 2, 'd_events': 10, 'model': 'real_finetuned_v2_candidate', 'decoder': 'raw', 'cross_overlap_d': 0}
+{'record': 'PPG0022.CSV', 'tp': 2, 'fp': 8, 'fn': 0, 'ignore': 0, 'n_truth': 2, 'd_events': 10, 'model': 'real_finetuned_v2_candidate', 'decoder': 'guard80ms', 'cross_overlap_d': 0}
+{'record': 'PPG0002.CSV', 'tp': 3, 'fp': 4, 'fn': 1, 'ignore': 0, 'n_truth': 4, 'd_events': 7, 'model': 'real_finetuned_v2_candidate', 'decoder': 'raw', 'cross_overlap_d': 1}
+{'record': 'PPG0002.CSV', 'tp': 3, 'fp': 3, 'fn': 1, 'ignore': 0, 'n_truth': 4, 'd_events': 6, 'model': 'real_finetuned_v2_candidate', 'decoder': 'guard80ms', 'cross_overlap_d': 0}
+{'record': 'PPG0010.CSV', 'tp': 0, 'fp': 7, 'fn': 0, 'ignore': 0, 'n_truth': 0, 'd_events': 7, 'model': 'real_finetuned_v2_candidate', 'decoder': 'raw', 'cross_overlap_d': 0}
+{'record': 'PPG0010.CSV', 'tp': 0, 'fp': 7, 'fn': 0, 'ignore': 0, 'n_truth': 0, 'd_events': 7, 'model': 'real_finetuned_v2_candidate', 'decoder': 'guard80ms', 'cross_overlap_d': 0}
+{'record': 'PPG0007.CSV', 'tp': 0, 'fp': 8, 'fn': 0, 'ignore': 0, 'n_truth': 0, 'd_events': 8, 'model': 'real_finetuned_v2_candidate', 'decoder': 'raw', 'cross_overlap_d': 0}
+{'record': 'PPG0007.CSV', 'tp': 0, 'fp': 8, 'fn': 0, 'ignore': 0, 'n_truth': 0, 'd_events': 8, 'model': 'real_finetuned_v2_candidate', 'decoder': 'guard80ms', 'cross_overlap_d': 0}
+{'record': 'PPG0031.CSV', 'tp': 7, 'fp': 5, 'fn': 1, 'ignore': 0, 'n_truth': 8, 'd_events': 12, 'model': 'real_finetuned_v2_candidate', 'decoder': 'raw', 'cross_overlap_d': 5}
+{'record': 'PPG0031.CSV', 'tp': 7, 'fp': 0, 'fn': 1, 'ignore': 0, 'n_truth': 8, 'd_events': 7, 'model': 'real_finetuned_v2_candidate', 'decoder': 'guard80ms', 'cross_overlap_d': 0}

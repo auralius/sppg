@@ -1,0 +1,14 @@
+{
+  "subjects": 2,
+  "seconds": 10,
+  "seed": 20261115,
+  "models": [
+    "v15_original",
+    "overlap_lambda_020",
+    "overlap_lambda_050"
+  ],
+  "input": "100 Hz 256 samples raw/inverted normalized",
+  "decoder": "SPPG same center 96:224 and threshold 0, same-class MINSEP 35",
+  "overlap": "D candidate within +/-8 samples of S candidate, counted once per D",
+  "caveat": "synthetic labels are second Gaussian centers; real unlabeled metrics are NOT accuracy"
+}

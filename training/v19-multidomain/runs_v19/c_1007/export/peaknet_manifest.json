@@ -1,0 +1,238 @@
+{
+  "source": "frozen v18 continued QAT, PeakNet v19",
+  "status": "experimental; requires exactness and independent validation",
+  "model": "six Conv1D, implemented as 1xK Conv2D, CHW",
+  "input_shape": [
+    1,
+    1,
+    256
+  ],
+  "output_shape": [
+    2,
+    1,
+    256
+  ],
+  "input_preprocess": "-raw IR; z score within each 256-sample window",
+  "output_semantics": "raw INT8 logits for systolic,diastolic; NO SIGMOID",
+  "input_scale": 0.04900991334689883,
+  "output_scale": 0.13460579519196755,
+  "calibration": [
+    {
+      "name": "input",
+      "p_abs": 5.186882495880127,
+      "max_abs": 5.402719974517822,
+      "scale": 0.04900991334689883
+    },
+    {
+      "name": "conv1",
+      "p_abs": 4.088723659515381,
+      "max_abs": 6.426060199737549,
+      "scale": 0.05161087719474252
+    },
+    {
+      "name": "conv2",
+      "p_abs": 5.677057266235352,
+      "max_abs": 8.7098970413208,
+      "scale": 0.06995350379643478
+    },
+    {
+      "name": "conv3",
+      "p_abs": 8.101784706115723,
+      "max_abs": 12.521851539611816,
+      "scale": 0.1005692013417642
+    },
+    {
+      "name": "conv4",
+      "p_abs": 14.509957313537598,
+      "max_abs": 22.72920036315918,
+      "scale": 0.18254948323167214
+    },
+    {
+      "name": "conv5",
+      "p_abs": 13.244495391845703,
+      "max_abs": 16.5479793548584,
+      "scale": 0.1329050310390202
+    },
+    {
+      "name": "conv6",
+      "p_abs": 14.245779991149902,
+      "max_abs": 15.850695610046387,
+      "scale": 0.13460579519196755
+    }
+  ],
+  "metrics": {
+    "arm": "c",
+    "seed": 1007,
+    "batch_mix": [
+      12,
+      4,
+      16
+    ],
+    "epochs": 10,
+    "steps": 48,
+    "best_epoch": 10,
+    "baseline": {
+      "synthetic_S_bce": 0.5245550274848938,
+      "synthetic_D_bce": 0.6003891229629517,
+      "synthetic_S_tp": 860,
+      "synthetic_S_fp": 85,
+      "synthetic_S_fn": 41,
+      "synthetic_S_f1": 0.9317443120260022,
+      "synthetic_S_mae_ms": 6.104651162790698,
+      "synthetic_D_tp": 399,
+      "synthetic_D_fp": 171,
+      "synthetic_D_fn": 122,
+      "synthetic_D_f1": 0.7314390467461045,
+      "synthetic_D_mae_ms": 19.3734335839599,
+      "synthetic_noise_S_fp_per_min": 10.624999999999993,
+      "real_dev_S_bce": 0.5028788447380066,
+      "real_dev_D_bce": 0.2795202136039734,
+      "real_dev_S_tp": 45,
+      "real_dev_S_fp": 1,
+      "real_dev_S_fn": 1,
+      "real_dev_S_f1": 0.9782608695652174,
+      "real_dev_S_mae_ms": 17.11111111111111,
+      "real_dev_D_tp": 5,
+      "real_dev_D_fp": 30,
+      "real_dev_D_fn": 2,
+      "real_dev_D_f1": 0.23809523809523808,
+      "real_dev_D_mae_ms": 12.0,
+      "ppgbp_S_bce": 1.5662400722503662,
+      "ppgbp_S_ref_hits": 18,
+      "ppgbp_S_ref_total": 18,
+      "ppgbp_S_mae_ms": 7.222222222222222
+    },
+    "best": {
+      "synthetic_S_bce": 0.5308238863945007,
+      "synthetic_D_bce": 0.6074609160423279,
+      "synthetic_S_tp": 864,
+      "synthetic_S_fp": 85,
+      "synthetic_S_fn": 37,
+      "synthetic_S_f1": 0.9340540540540541,
+      "synthetic_S_mae_ms": 6.203703703703703,
+      "synthetic_D_tp": 397,
+      "synthetic_D_fp": 143,
+      "synthetic_D_fn": 124,
+      "synthetic_D_f1": 0.7483506126295947,
+      "synthetic_D_mae_ms": 20.554156171284635,
+      "synthetic_noise_S_fp_per_min": 13.124999999999993,
+      "real_dev_S_bce": 0.4482884407043457,
+      "real_dev_D_bce": 0.2452319860458374,
+      "real_dev_S_tp": 46,
+      "real_dev_S_fp": 0,
+      "real_dev_S_fn": 0,
+      "real_dev_S_f1": 1.0,
+      "real_dev_S_mae_ms": 11.73913043478261,
+      "real_dev_D_tp": 6,
+      "real_dev_D_fp": 31,
+      "real_dev_D_fn": 1,
+      "real_dev_D_f1": 0.2727272727272727,
+      "real_dev_D_mae_ms": 10.0,
+      "ppgbp_S_bce": 1.4833077192306519,
+      "ppgbp_S_ref_hits": 18,
+      "ppgbp_S_ref_total": 18,
+      "ppgbp_S_mae_ms": 3.888888888888889
+    },
+    "best_score": 0.9477676071435118,
+    "checkpoint_sha256": "55af9f826e3bbca6d28944be5202dc3a0a754b1f833f31755700faca1e00c228"
+  },
+  "parameter_bytes": 10304,
+  "activation_estimate": "measure actual arena_bytes() using C++ host test",
+  "golden_names": [
+    "notebook_fp32_golden_input",
+    "synthetic_0",
+    "synthetic_1"
+  ],
+  "layers": [
+    {
+      "name": "conv1",
+      "weight_shape": [
+        8,
+        1,
+        15
+      ],
+      "weights": 120,
+      "outputs": 8,
+      "multiplier": 2122252529,
+      "shift": -8,
+      "weight_scale": 0.004065224504846287,
+      "input_scale": 0.04900991334689883,
+      "output_scale": 0.05161087719474252
+    },
+    {
+      "name": "conv2",
+      "weight_shape": [
+        16,
+        8,
+        15
+      ],
+      "weights": 1920,
+      "outputs": 16,
+      "multiplier": 1385381889,
+      "shift": -7,
+      "weight_scale": 0.006831214183897484,
+      "input_scale": 0.05161087719474252,
+      "output_scale": 0.06995350379643478
+    },
+    {
+      "name": "conv3",
+      "weight_shape": [
+        16,
+        16,
+        15
+      ],
+      "weights": 3840,
+      "outputs": 16,
+      "multiplier": 1202302163,
+      "shift": -7,
+      "weight_scale": 0.006288243091012549,
+      "input_scale": 0.06995350379643478,
+      "output_scale": 0.1005692013417642
+    },
+    {
+      "name": "conv4",
+      "weight_shape": [
+        16,
+        16,
+        15
+      ],
+      "weights": 3840,
+      "outputs": 16,
+      "multiplier": 1730859510,
+      "shift": -8,
+      "weight_scale": 0.005714886301145779,
+      "input_scale": 0.1005692013417642,
+      "output_scale": 0.18254948323167214
+    },
+    {
+      "name": "conv5",
+      "weight_shape": [
+        16,
+        16,
+        1
+      ],
+      "weights": 256,
+      "outputs": 16,
+      "multiplier": 1672073090,
+      "shift": -6,
+      "weight_scale": 0.008857399459898942,
+      "input_scale": 0.18254948323167214,
+      "output_scale": 0.1329050310390202
+    },
+    {
+      "name": "conv6",
+      "weight_shape": [
+        2,
+        16,
+        1
+      ],
+      "weights": 32,
+      "outputs": 2,
+      "multiplier": 1974573706,
+      "shift": -7,
+      "weight_scale": 0.007275382834156667,
+      "input_scale": 0.1329050310390202,
+      "output_scale": 0.13460579519196755
+    }
+  ]
+}

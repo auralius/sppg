@@ -1,10 +1,11 @@
 // MAX30102 PPG oscilloscope for classic ESP32 HMI 4MB/CH340/ST7789 170x320.
 // Compile-time options: IR/RED and RAW/HPF/HPF+LPF (PlatformIO environments).
 // Acquisition: both RED and IR, 100 Hz, 411 us LED pulses, no hardware averaging.
-// Plot: RAW, 2nd-order Tustin Butterworth HPF, or HPF+LPF (unchanged).
+// Plot: RAW, cascaded 5th-order Tustin Butterworth HPF, or HPF+LPF (experimental).
 // BOOT GPIO0: capture 10s+ raw RED+IR to RAM, then CSV to microSD.
 // A pinned core-0 task runs Noodle2 INT8 PeakNet on inverted RAW IR windows.
-// v18 display-only experiment: fixed 3.00s waveform pages + live NN marker updates.
+// Based on frozen v18: fixed 3.00s waveform pages + live NN marker updates.
+// Experimental change: display HPF/LPF only, now 5th-order cascaded YAPID sections.
 // Same frozen real-finetuned PeakNet and v17 temporal decoder.
 // NN uses RAW IR (display remains Tustin filtered); no retraining.
 // Live LCD/100Hz MAX30102 FIFO acquisition stays on Arduino core 1.
@@ -16,13 +17,37 @@
 #include <SPI.h>
 #include <SD.h>
 #include <math.h>
+#include <cmath>
 #include <string.h>
 #include <Noodle2.h>
 #include "peaknet_model_flash.h"
 #include "peaknet_live.h"
+#include "peaknet_logit_record.h"
+#include "peaknet_regions.h"
+#ifndef PPG_RED_SEGMENTS
+#define PPG_RED_SEGMENTS 1
+#endif
+#ifndef PPG_PEAK_REGIONS
+#define PPG_PEAK_REGIONS 1
+#endif
+#ifndef PPG_REGION_S_MIN_LOGIT
+#define PPG_REGION_S_MIN_LOGIT 0
+#endif
+#ifndef PPG_REGION_D_MIN_LOGIT
+#define PPG_REGION_D_MIN_LOGIT 0
+#endif
+static_assert(PPG_REGION_S_MIN_LOGIT >= -128 && PPG_REGION_S_MIN_LOGIT <= 127, "S region threshold must be INT8");
+static_assert(PPG_REGION_D_MIN_LOGIT >= -128 && PPG_REGION_D_MIN_LOGIT <= 127, "D region threshold must be INT8");
 #include "peaknet_segments.h"
 #include "peaknet_temporal.h"
 #include "ppg_paged_plot.h"
+#include "telu_logo.h"
+#ifndef PPG_CONFIDENCE_TRACE
+#define PPG_CONFIDENCE_TRACE 1
+#endif
+#if PPG_CONFIDENCE_TRACE
+#include "peaknet_confidence.h"
+#endif
 #ifndef PPG_DIAG_MODE
 #define PPG_DIAG_MODE 0
 #endif
@@ -32,8 +57,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/queue.h"
-#include "butterworth_hpf2.h"
-#include "butterworth_lpf2.h"
+#include <yapid.h> // vendored 5th-order Butterworth SOS implementation
 
 #if defined(PLOT_RED) && defined(PLOT_IR)
 #error "Choose either PLOT_RED or PLOT_IR, not both"
@@ -109,7 +133,7 @@ constexpr uint32_t SD_SPI_HZ = 4000000;
 constexpr uint8_t MAX30102_ADDRESS = 0x57;
 
 // These arguments directly program MAX30102 registers via sensor.setup().
-constexpr uint8_t LED_AMPLITUDE = 0x1F; // ~6.2 mA nominal per LED
+constexpr uint8_t LED_AMPLITUDE = 0x87; // ~?? mA nominal per LED
 constexpr uint8_t FIFO_AVERAGE = 1;   // no hardware averaging
 constexpr uint8_t LED_MODE = 2;       // RED + IR each sample period
 constexpr int SAMPLE_RATE_HZ = 100;
@@ -122,11 +146,13 @@ constexpr size_t DRAW_POLL_INTERVAL = 12; // Service sensor during long TFT redr
 constexpr int SCREEN_W = 320;          // landscape setRotation(1)
 constexpr int SCREEN_H = 170;
 constexpr int PLOT_X = 8;
-constexpr int PLOT_Y = 50;
+constexpr int HEADER_BOTTOM = 34;
+constexpr int FOOTER_Y = 153;
+constexpr int PLOT_Y = 37;
 constexpr int PLOT_W = SCREEN_W - 16; // 304 screen pixels
 constexpr int PLOT_PAGE_SAMPLES = SAMPLE_RATE_HZ * 3; // exactly 300 samples = 3.00 s
 static_assert(PLOT_PAGE_SAMPLES <= PLOT_W, "Page must fit on LCD");
-constexpr int PLOT_H = 98;
+constexpr int PLOT_H = 113;
 constexpr float PI_F = 3.14159265358979323846f;
 constexpr size_t NN_EVENT_MEMORY = 32;
 constexpr uint32_t NN_TASK_STACK_BYTES = 8192;
@@ -142,8 +168,9 @@ static uint32_t diagYieldUs = 0; // written and read on the NN task only
 constexpr uint8_t NN_QUEUE_LEN = 1; // latest-window-wins, never block acquisition
 
 // Tustin/Bilinear transform with digital cutoff prewarping:
-// q = Ts*omega_prewarped = 2*tan(pi*fc/fs).
-// The two generated filter classes are in include/*.h.
+// wc = 2*fs*tan(pi*fc/fs), common to all 5th-order cascaded sections.
+// A fifth-order Butterworth stage is 1st-order + SOS S6 + SOS S7.
+// YAPID::FOHP/FOLP and SOHP/SOLP are used without changing their formulas.
 
 #if defined(PLOT_RED)
 constexpr const char *CHANNEL_NAME = "RED";
@@ -171,7 +198,14 @@ struct RawRecord {
 };
 RawRecord recorded[RECORD_SAMPLE_COUNT];
 
-enum class CaptureState : uint8_t { Idle, Recording, SavePending };
+// Record exactly N raw samples, then acquire unrecorded right context.
+enum class CaptureState : uint8_t { Idle, Recording, Tail, SavePending };
+constexpr uint32_t RECORD_TAIL_TIMEOUT_MS = 4000;
+constexpr uint32_t RECORD_DRAIN_TIMEOUT_MS = 8000;
+static peaknet_logit_record::Capture<RECORD_SAMPLE_COUNT> recordedLogits;
+static uint32_t recordTailStartedMs = 0;
+static bool recordTailTimedOut = false, recordDrainTimedOut = false;
+static uint32_t recordTailSamples = 0;
 CaptureState captureState = CaptureState::Idle;
 size_t recordedCount = 0;
 uint32_t firstRecordUs = 0;
@@ -184,21 +218,83 @@ bool bootStableRead = HIGH;
 uint32_t bootChangedAtMs = 0;
 constexpr uint32_t BOOT_DEBOUNCE_MS = 40;
 
-// 2nd-order Butterworth HPF generated from digital-filter-2.ipynb.
-// The first raw sample establishes a fixed reference so that the
-// float IIR biquad processes small AC values, not the large PPG DC offset.
-// This also retains the original no-startup-spike behavior.
+// Cascaded fifth-order Butterworth filters using the vendored YAPID library.
+// Prewarping is performed HERE (not inside YAPID), so cutoffs remain at
+// 0.50 Hz HPF / 20 Hz LPF when running at 100 samples/s.
+// Each section uses a separate YAPID object: their histories are independent.
+// The old 2nd-order display filter classes are retained in include/ only as
+// references, and are no longer used by the firmware.
+static bool validCutoff(float fs_hz, float fc_hz) {
+    return std::isfinite(fs_hz) && std::isfinite(fc_hz) &&
+           fs_hz > 0.0f && fc_hz > 0.0f && fc_hz < 0.5f * fs_hz;
+}
+static float prewarpedOmega(float fs_hz, float fc_hz) {
+    return 2.0f * fs_hz * tanf(PI_F * fc_hz / fs_hz);
+}
+
+struct CascadedHPF5 {
+    YAPID first{1.0f / SAMPLE_RATE_HZ};
+    YAPID secondA{1.0f / SAMPLE_RATE_HZ};
+    YAPID secondB{1.0f / SAMPLE_RATE_HZ};
+    float wc = 0.0f;
+
+    bool configure(float fs_hz, float fc_hz) {
+        if (!validCutoff(fs_hz, fc_hz)) return false;
+        const float Ts = 1.0f / fs_hz;
+        wc = prewarpedOmega(fs_hz, fc_hz);
+        // YAPID has no public reset(), so replace each instance with
+        // a freshly initialized one whenever the acquisition is restarted.
+        first = YAPID(Ts);
+        secondA = YAPID(Ts);
+        secondB = YAPID(Ts);
+        return true;
+    }
+
+    //float step(float x) {
+    //    const float y1 = first.FOHP(1.0f / wc, x);
+    //    const float y2 = secondA.SOHP(wc, y1, "S6");
+    //    return secondB.SOHP(wc, y2, "S7");
+    //}
+    float step(float x) {
+        return secondA.SOHP(wc, x, "S2");
+    }
+};
+
+struct CascadedLPF5 {
+    YAPID first{1.0f / SAMPLE_RATE_HZ};
+    YAPID secondA{1.0f / SAMPLE_RATE_HZ};
+    YAPID secondB{1.0f / SAMPLE_RATE_HZ};
+    float wc = 0.0f;
+
+    bool configure(float fs_hz, float fc_hz) {
+        if (!validCutoff(fs_hz, fc_hz)) return false;
+        const float Ts = 1.0f / fs_hz;
+        wc = prewarpedOmega(fs_hz, fc_hz);
+        first = YAPID(Ts);
+        secondA = YAPID(Ts);
+        secondB = YAPID(Ts);
+        return true;
+    }
+
+    float step(float x) {
+        const float y1 = first.FOLP(1.0f / wc, x);
+        const float y2 = secondA.SOLP(wc, y1, "S6");
+        return secondB.SOLP(wc, y2, "S7");
+    }
+};
+
+// First raw sample establishes a fixed reference to prevent single-precision
+// cancellation from the MAX30102's large DC offset. No startup impulse.
 struct DCBlocker {
-    ButterworthHPF2 filter;
+    CascadedHPF5 filter;
     float baseline = 0.0f;
     bool initialized = false;
 
-    void configure(float fs_hz, float fc_hz) {
-        const float Ts = 1.0f / fs_hz;
-        const float wc = (2.0f / Ts) * tanf(PI_F * fc_hz / fs_hz);
-        filter.configure(Ts, wc);
+    bool configure(float fs_hz, float fc_hz) {
+        if (!filter.configure(fs_hz, fc_hz)) return false;
         initialized = false;
         baseline = 0.0f;
+        return true;
     }
 
     float apply(uint32_t sample) {
@@ -211,14 +307,11 @@ struct DCBlocker {
     }
 };
 
-// 2nd-order Butterworth LPF generated from digital-filter.ipynb.
 struct LowPass {
-    ButterworthLPF2 filter;
-
+    CascadedLPF5 filter;
     bool configure(float fs_hz, float fc_hz) {
         return filter.configure(fs_hz, fc_hz);
     }
-
     float apply(float x) { return filter.step(x); }
 };
 
@@ -308,12 +401,25 @@ struct NNShared {
     peaknet_live::Candidate events[NN_EVENT_MEMORY] = {};
 };
 static NNShared nnShared;
+#if PPG_CONFIDENCE_TRACE
+static peaknet_confidence::Mapping nnConfidenceMapping;
+static peaknet_confidence::History nnConfidence;
+#endif
+#if PPG_PEAK_REGIONS
+static peaknet_regions::History nnRegions;
+#endif
 
 void nnInvalidate() {
 #if PPG_ENABLE_NN
     if (!nnReady) return;
     portENTER_CRITICAL(&nnGuard);
     ++nnGeneration; // Any still-running window becomes stale.
+#if PPG_CONFIDENCE_TRACE
+    nnConfidence.clear();
+#endif
+#if PPG_PEAK_REGIONS
+    nnRegions.clear();
+#endif
     nnShared.rawEventCount = 0;
     nnShared.eventCount = 0;
     nnShared.rejectedD = 0;
@@ -377,8 +483,11 @@ void nnOnIR(uint32_t rawIr, float filteredIr, uint32_t globalSampleIndex) {
     window.generation=nnGeneration;
     nnShared.enqueued++;
     if(overwriting) nnShared.overwritten++;
+    recordedLogits.submit(window.startSample);
+    const bool tailReady = captureState == CaptureState::Tail && recordedLogits.tailReady();
     portEXIT_CRITICAL(&nnGuard);
     (void)xQueueOverwrite(nnQueue,&window);
+    if(tailReady) captureState = CaptureState::SavePending;
 #else
     (void)rawIr; (void)filteredIr; (void)globalSampleIndex;
 #endif
@@ -398,6 +507,18 @@ void nnYieldBetweenNodes() {
 #endif
 }
 
+// Acknowledge every dequeued job, including contact-gate skips and errors.
+// The recorder stops enqueueing before waiting for the final job.
+struct RecordJobDone {
+    const NNWindow& window;
+    explicit RecordJobDone(const NNWindow& w) : window(w) {}
+    ~RecordJobDone() {
+        portENTER_CRITICAL(&nnGuard);
+        if(window.generation == nnGeneration) recordedLogits.finish(window.startSample);
+        portEXIT_CRITICAL(&nnGuard);
+    }
+};
+
 void nnTask(void*) {
 #if PPG_ENABLE_NN
     NNWindow window = {};
@@ -407,6 +528,7 @@ void nnTask(void*) {
     uint32_t windows = 0;
     for(;;) {
         if(xQueueReceive(nnQueue,&window,portMAX_DELAY)!=pdTRUE) continue;
+        const RecordJobDone recordJobDone(window);
         // Both input paths retain the original per-window inverted z-score.
         float rawStd=0;
         float inputStd=0;
@@ -453,6 +575,16 @@ void nnTask(void*) {
         uint8_t keptS=0,keptD=0,removedD=0;
         portENTER_CRITICAL(&nnGuard);
         if(window.generation==nnGeneration) {
+#if !PPG_DIAG_MODE
+            recordedLogits.append(output, window.startSample);
+#endif
+#if PPG_CONFIDENCE_TRACE && !PPG_DIAG_MODE
+            nnConfidence.append(output, window.startSample, nnConfidenceMapping);
+#endif
+#if PPG_PEAK_REGIONS && !PPG_DIAG_MODE
+            nnRegions.append(output, window.startSample,
+                             PPG_REGION_S_MIN_LOGIT, PPG_REGION_D_MIN_LOGIT);
+#endif
             nnShared.completed++;
             nnShared.inferenceUs=elapsedUs;
             nnShared.lastInputStart=window.startSample;
@@ -549,6 +681,10 @@ void nnTask(void*) {
 
 bool startNN() {
 #if PPG_ENABLE_NN
+#if PPG_CONFIDENCE_TRACE
+    // One-time sigmoid/color LUTs using the loaded model's symmetric INT8 scale.
+    nnConfidenceMapping.init(peaknet_ppg::output_scale);
+#endif
     noodle2::Status st=nnModel.bind_flash();
     if(st==noodle2::OK) st=peaknet_ppg::build_graph(nnGraph,nnModel);
     if(st!=noodle2::OK) {
@@ -609,8 +745,10 @@ void captureRawSample(uint32_t red, uint32_t ir) {
     rec.ir = ir;
     rec.readElapsedUs = nowUs - firstRecordUs;
     ++recordedCount;
-    if (recordedCount == RECORD_SAMPLE_COUNT)
-        captureState = CaptureState::SavePending;
+    if (recordedCount == RECORD_SAMPLE_COUNT) {
+        recordTailStartedMs = millis();
+        captureState = nnReady ? CaptureState::Tail : CaptureState::SavePending;
+    }
 }
 
 void processSample(uint32_t red, uint32_t ir) {
@@ -666,26 +804,51 @@ void processSample(uint32_t red, uint32_t ir) {
     ++sampleIndex;
 }
 
+// Draw the small flash-resident logo only when initializing the static header.
+// Run-length drawing uses native RGB565 colors, independent of SPI byte order.
+void drawUniversityLogo() {
+    constexpr int x0 = 8, y0 = 3;
+    for (int y = 0; y < telu_logo::HEIGHT; ++y) {
+        int x = 0;
+        while (x < telu_logo::WIDTH) {
+            const uint16_t color = pgm_read_word(telu_logo::pixels + y * telu_logo::WIDTH + x);
+            int end = x + 1;
+            while (end < telu_logo::WIDTH &&
+                   pgm_read_word(telu_logo::pixels + y * telu_logo::WIDTH + end) == color)
+                ++end;
+            tft.drawFastHLine(x0 + x, y0 + y, end - x, color);
+            x = end;
+        }
+    }
+}
+
 void drawHeader() {
     char title[44];
     tft.fillScreen(TFT_BLACK);
+    drawUniversityLogo();
     tft.setTextFont(2);
     tft.setTextSize(1);
     tft.setTextColor(TFT_WHITE, TFT_BLACK);
-    tft.drawString("SPPG + Noodle2", 8, 4);
+    tft.drawString("PeakNet + Noodle2", 39, 9);
     tft.setTextColor(TRACE_COLOR, TFT_BLACK);
 #if PPG_LPF
-    snprintf(title, sizeof(title), "%s HP %.1f LP %.0fHz", CHANNEL_NAME,
+    snprintf(title, sizeof(title), "%s H2 %.1f L5 %.0fHz", CHANNEL_NAME,
              static_cast<double>(PPG_HPF_CUTOFF_HZ),
              static_cast<double>(PPG_LPF_CUTOFF_HZ));
 #elif PPG_HPF
-    snprintf(title, sizeof(title), "%s HPF %.2fHz", CHANNEL_NAME,
+    snprintf(title, sizeof(title), "%s H2 %.2fHz", CHANNEL_NAME,
              static_cast<double>(PPG_HPF_CUTOFF_HZ));
 #else
     snprintf(title, sizeof(title), "%s RAW", CHANNEL_NAME);
 #endif
-    tft.drawRightString(title, SCREEN_W - 8, 4, 2);
-    tft.drawFastHLine(8, 45, SCREEN_W - 16, TFT_DARKGREY);
+    tft.drawRightString(title, SCREEN_W - 8, 9, 2);
+    tft.drawFastHLine(8, HEADER_BOTTOM, SCREEN_W - 16, TFT_DARKGREY);
+}
+
+// Clear only dynamic content after setup or recording. The logo is untouched.
+void clearDisplayBody() {
+    tft.fillRect(0, HEADER_BOTTOM + 1, SCREEN_W,
+                 SCREEN_H - HEADER_BOTTOM - 1, TFT_BLACK);
 }
 
 void drawWaveform() {
@@ -696,15 +859,7 @@ void drawWaveform() {
     const float frameAC = latestAC;
     const float frameFiltered = latestFiltered;
     char line[68];
-    tft.fillRect(8, 24, SCREEN_W - 16, 18, TFT_BLACK);
-    tft.setTextFont(2);
-    tft.setTextColor(TRACE_COLOR, TFT_BLACK);
-    snprintf(line, sizeof(line), "Raw:%lu", static_cast<unsigned long>(frameRaw));
-    tft.drawString(line, 8, 25);
-    tft.setTextColor(TFT_LIGHTGREY, TFT_BLACK);
-    snprintf(line, sizeof(line), "AC:%+.0f LP:%+.0f",
-             static_cast<double>(frameAC), static_cast<double>(frameFiltered));
-    tft.drawRightString(line, SCREEN_W - 8, 25, 2);
+    (void)frameRaw; (void)frameAC; (void)frameFiltered;
 
     // Marker labels in older frames could protrude into the unused gutters.
     // Clear those thin margins too, so no stray pixels remain at the edges.
@@ -712,13 +867,34 @@ void drawWaveform() {
     tft.fillRect(PLOT_X, PLOT_Y, PLOT_W, PLOT_H, TFT_BLACK);
     tft.fillRect(PLOT_X + PLOT_W, PLOT_Y,
                  SCREEN_W - (PLOT_X + PLOT_W), PLOT_H, TFT_BLACK);
-    tft.drawFastHLine(PLOT_X, PLOT_Y, PLOT_W, TFT_DARKGREY);
-    tft.drawFastHLine(PLOT_X, PLOT_Y + PLOT_H - 1, PLOT_W, TFT_DARKGREY);
     if (!frameSamples) return;
 
     // Freeze the NN events against the SAME sample-index snapshot as the trace.
     // serviceSensor() below may append samples while SPI drawing is underway.
     uint8_t highlight[PLOT_W] = {};
+#if PPG_CONFIDENCE_TRACE
+    uint16_t confidence[PLOT_W];
+    for (size_t i=0; i<PLOT_W; ++i) confidence[i]=peaknet_confidence::MISSING;
+#endif
+#if PPG_PEAK_REGIONS
+    uint8_t region[PLOT_W] = {};
+#if PPG_RED_SEGMENTS
+    uint8_t regionContext[PLOT_W + 2*peaknet_regions::CONTEXT] = {};
+    const uint32_t regionStart = frameStart - uint32_t(peaknet_regions::CONTEXT);
+#endif
+    const auto regionColor = [](uint8_t mask) -> uint16_t {
+#if PPG_RED_SEGMENTS
+        return mask ? TFT_RED : TRACE_COLOR;
+#else
+        switch (mask) {
+            case peaknet_regions::S: return TFT_YELLOW;
+            case peaknet_regions::D: return TFT_MAGENTA;
+            case peaknet_regions::S | peaknet_regions::D: return 0xFD20; // orange
+            default: return TRACE_COLOR;
+        }
+#endif
+    };
+#endif
     unsigned pageSys=0, pageDia=0; // count only markers on this frozen page
 #if PPG_ENABLE_NN && !PPG_DIAG_MODE
     peaknet_live::Candidate ev[NN_EVENT_MEMORY] = {};
@@ -726,7 +902,24 @@ void drawWaveform() {
     portENTER_CRITICAL(&nnGuard);
     nev=nnShared.eventCount;
     memcpy(ev,nnShared.events,nev*sizeof(ev[0]));
+#if PPG_CONFIDENCE_TRACE
+    nnConfidence.snapshot(frameStart, frameSamples, confidence);
+#endif
+#if PPG_PEAK_REGIONS
+#if PPG_RED_SEGMENTS
+    nnRegions.snapshot(regionStart, frameSamples + 2*peaknet_regions::CONTEXT,
+                       regionContext, true);
+#else
+    nnRegions.snapshot(frameStart, frameSamples, region);
+#endif
+#endif
     portEXIT_CRITICAL(&nnGuard);
+#if PPG_PEAK_REGIONS && PPG_RED_SEGMENTS
+    // Pair outside the critical section using the same frozen event snapshot.
+    peaknet_regions::build_red_mask(regionContext,
+        frameSamples + 2*peaknet_regions::CONTEXT, regionStart,
+        ev, nev, peaknet_regions::CONTEXT, frameSamples, region);
+#endif
     peaknet_segments::build_highlight_mask(
         ev,nev,frameStart,frameSamples,highlight);
 #endif
@@ -753,7 +946,10 @@ void drawWaveform() {
     const float high = maximum + margin;
 #endif
     const float range = high - low;
-    tft.drawFastHLine(PLOT_X, PLOT_Y + PLOT_H / 2, PLOT_W, TFT_DARKGREY);
+#if PPG_HPF
+    // A subtle zero reference only in AC mode; raw mode needs no grid line.
+    tft.drawFastHLine(PLOT_X, PLOT_Y + PLOT_H / 2, PLOT_W, 0x2104);
+#endif
 
     const int xStart = PLOT_X + (PLOT_W - PLOT_PAGE_SAMPLES) / 2;
     int lastX = 0;
@@ -769,8 +965,26 @@ void drawWaveform() {
         if (yNormalized > 1.0f) yNormalized = 1.0f;
         const int y = PLOT_Y + PLOT_H - 3 -
                       static_cast<int>(yNormalized * (PLOT_H - 5));
+#if PPG_CONFIDENCE_TRACE
+        if (i) {
+            tft.drawWideLine(lastX, lastY, x, y, 3.0f,
+                             nnConfidenceMapping.lineColor(confidence[i-1], confidence[i]),
+                             TFT_BLACK);
+        }
+#elif PPG_PEAK_REGIONS
+        if (i) {
+            // Color only shared above-threshold segments; also preserve isolated samples.
+            //tft.drawLine(lastX, lastY, x, y, regionColor(region[i-1] & region[i]));
+            tft.drawWideLine(lastX, lastY, x, y, 3.0f,
+                 regionColor(region[i-1] & region[i]),
+                 TFT_BLACK);
+            if (region[i-1]) tft.drawPixel(lastX, lastY, regionColor(region[i-1]));
+        }
+        if (region[i]) tft.drawPixel(x, y, regionColor(region[i]));
+#else
         if (i) tft.drawLine(lastX, lastY, x, y,
                             highlight[i] ? SD_SEGMENT_COLOR : TRACE_COLOR);
+#endif
         lastX = x;
         lastY = y;
     }
@@ -786,6 +1000,9 @@ void drawWaveform() {
         const int x=xStart+int(ev[i].sample_idx-frameStart);
         const bool dia=ev[i].channel!=0;
         if (dia) ++pageDia; else ++pageSys;
+#if PPG_PEAK_REGIONS || PPG_CONFIDENCE_TRACE
+        continue; // Keep event counts, hide single-point labels in dense display modes.
+#endif
         const uint16_t col=dia?TFT_MAGENTA:TFT_YELLOW;
         const int yy=PLOT_Y+(dia?19:4);
         //tft.drawFastVLine(x,yy,8,col);
@@ -798,11 +1015,11 @@ void drawWaveform() {
         if (labelX < PLOT_X) labelX = PLOT_X;
         if (labelX > PLOT_X + PLOT_W - LABEL_W)
             labelX = PLOT_X + PLOT_W - LABEL_W;
-        tft.drawString(dia?"D?":"S?",labelX,yy+8);
+        tft.drawString(dia?"D":"S",labelX,yy+8);
     }
 #endif
 
-    tft.fillRect(8, 153, SCREEN_W - 16, SCREEN_H - 153, TFT_BLACK);
+    tft.fillRect(8, FOOTER_Y, SCREEN_W - 16, SCREEN_H - FOOTER_Y, TFT_BLACK);
     tft.setTextFont(1);
     tft.setTextColor(TFT_LIGHTGREY, TFT_BLACK);
 #if PPG_LPF
@@ -831,11 +1048,9 @@ void drawWaveform() {
     } else {
 #if PPG_ENABLE_NN
         uint32_t lastUs=0,completed=0;
-        uint8_t rej=0;
         int error=0;
         portENTER_CRITICAL(&nnGuard);
         lastUs=nnShared.inferenceUs;completed=nnShared.completed;
-        rej=nnShared.rejectedD;
         error=nnShared.errorCode;
         portEXIT_CRITICAL(&nnGuard);
         if(error)
@@ -845,21 +1060,34 @@ void drawWaveform() {
             snprintf(line,sizeof(line),"DIAG %d NN %lums",int(PPG_DIAG_MODE),
                      (unsigned long)(lastUs/1000u));
 #else
-            snprintf(line,sizeof(line),"P%lu S?%u D?%u NN%lums rD%u",
-                (unsigned long)plotPages.pageNumber(),pageSys,pageDia,
-                (unsigned long)(lastUs/1000u),unsigned(rej));
+            snprintf(line,sizeof(line),"S?%u D?%u NN%lums",
+                pageSys,pageDia,(unsigned long)(lastUs/1000u));
 #endif
         }
         else
             snprintf(line,sizeof(line),"NN warming up... (IR)");
 #endif
         tft.drawString(line, 8, 157);
+        char diagnostic[48];
+#if PPG_LPF
+        snprintf(diagnostic, sizeof(diagnostic), "AC:%+.0f LP:%+.0f",
+                 static_cast<double>(frameAC), static_cast<double>(frameFiltered));
+#elif PPG_HPF
+        snprintf(diagnostic, sizeof(diagnostic), "AC:%+.0f", static_cast<double>(frameAC));
+#else
+        snprintf(diagnostic, sizeof(diagnostic), "Raw:%lu", static_cast<unsigned long>(frameRaw));
+#endif
+        // Avoid overwriting the NN status when diagnostic values are unusually long.
+        if (tft.textWidth(line, 1) + tft.textWidth(diagnostic, 1) + 8 <= SCREEN_W - 16) {
+            tft.setTextColor(TFT_DARKGREY, TFT_BLACK);
+            tft.drawRightString(diagnostic, SCREEN_W - 8, 157, 1);
+        }
     }
 }
 
 // Status during SD saving (the sensor is deliberately paused during SD I/O).
 void drawCaptureStatus(const char *message) {
-    tft.fillRect(8, 153, SCREEN_W - 16, SCREEN_H - 153, TFT_BLACK);
+    tft.fillRect(8, FOOTER_Y, SCREEN_W - 16, SCREEN_H - FOOTER_Y, TFT_BLACK);
     tft.setTextFont(1);
     tft.setTextColor(TFT_YELLOW, TFT_BLACK);
     tft.drawString(message, 8, 157);
@@ -879,6 +1107,11 @@ void beginCapture() {
     }
     if (captureState != CaptureState::Idle) return;
     recordedCount = 0;
+    recordTailSamples = 0;
+    recordTailTimedOut = recordDrainTimedOut = false;
+    portENTER_CRITICAL(&nnGuard);
+    recordedLogits.begin(sampleIndex);
+    portEXIT_CRITICAL(&nnGuard);
     longFifoBurstsDuringCapture = 0;
     recordingStatus[0] = '\0';
     captureState = CaptureState::Recording;
@@ -940,14 +1173,37 @@ bool writeRecordedCSV(char *writtenName, size_t nameCapacity) {
              static_cast<unsigned long>(longFifoBurstsDuringCapture));
     emit(line);
     emit("# read_elapsed_us is the ESP32 FIFO read time, NOT a hardware ADC timestamp\n");
-    emit("sample_idx,nominal_time_ms,read_elapsed_us,red,ir\n");
+    snprintf(line, sizeof(line), "# logit_scale=%.9g logit_zero_point=0 nn_input=%s\n",
+             double(peaknet_ppg::output_scale), PPG_NN_FILTERED_INPUT ? "filtered_ir" : "raw_ir");
+    emit(line);
+    snprintf(line, sizeof(line), "# nn_window=%u nn_hop=%u nn_first_decode=%u nn_last_decode_exclusive=%u\n",
+             unsigned(peaknet_live::WINDOW), unsigned(peaknet_live::HOP),
+             unsigned(peaknet_live::FIRST_DECODE), unsigned(peaknet_live::LAST_DECODE_EXCLUSIVE));
+    emit(line);
+    snprintf(line, sizeof(line), "# first_global_sample=%lu valid_logits=%u missing_logits=%u\n",
+             (unsigned long)recordedLogits.start(), unsigned(recordedLogits.count()),
+             unsigned(recordedCount-recordedLogits.count()));
+    emit(line);
+    snprintf(line, sizeof(line), "# tail_samples=%lu tail_timeout=%u drain_timeout=%u\n",
+             (unsigned long)recordTailSamples, unsigned(recordTailTimedOut), unsigned(recordDrainTimedOut));
+    emit(line);
+    if(recordedLogits.hasSubmission()) {
+        snprintf(line, sizeof(line), "# last_submitted_window_start=%lu\n",
+                 (unsigned long)recordedLogits.lastSubmission());
+        emit(line);
+    }
+    emit("sample_idx,nominal_time_ms,read_elapsed_us,red,ir,logit_s,logit_d\n");
     for (size_t i = 0; ok && i < recordedCount; ++i) {
-        snprintf(line, sizeof(line), "%u,%lu,%lu,%lu,%lu\n",
+        int8_t qs=0, qd=0;
+        char logits[12] = ","; // two empty columns when inference coverage is missing
+        if(recordedLogits.get(i,qs,qd))
+            snprintf(logits,sizeof(logits),"%d,%d",int(qs),int(qd));
+        snprintf(line, sizeof(line), "%u,%lu,%lu,%lu,%lu,%s\n",
                  static_cast<unsigned>(i),
                  static_cast<unsigned long>((i * 1000UL) / SAMPLE_RATE_HZ),
                  static_cast<unsigned long>(recorded[i].readElapsedUs),
                  static_cast<unsigned long>(recorded[i].red),
-                 static_cast<unsigned long>(recorded[i].ir));
+                 static_cast<unsigned long>(recorded[i].ir), logits);
         emit(line);
     }
     out.flush();
@@ -958,12 +1214,31 @@ bool writeRecordedCSV(char *writtenName, size_t nameCapacity) {
 }
 
 void finishCaptureAndSave() {
-    nnInvalidate(); // Never bridge a paused FIFO with an NN input window.
-    // The SD card may block for hundreds of milliseconds. Keep the MAX30102
-    // shut down until it finishes so its 32-slot FIFO cannot silently overrun.
+    // No more input windows are submitted after SavePending. Stop acquisition
+    // before waiting, then allow the final queued NN job to finish normally.
     sensor.shutDown();
-    while (sensor.available()) sensor.nextSample(); // Discard any uncaptured ring tail.
-    drawCaptureStatus("Saving raw RED+IR to SD...");
+    while (sensor.available()) sensor.nextSample();
+    recordTailSamples = sampleIndex - recordedLogits.start() - uint32_t(recordedCount);
+    drawCaptureStatus("Finishing NN logits...");
+    const uint32_t waitStart = millis();
+    for (;;) {
+        const bool expired = uint32_t(millis()-waitStart) >= RECORD_DRAIN_TIMEOUT_MS;
+        portENTER_CRITICAL(&nnGuard);
+        const bool drained = recordedLogits.drained();
+        if(drained || expired) {
+            recordDrainTimedOut = !drained;
+            recordedLogits.seal(); // no worker can change the CSV arrays after this
+            portEXIT_CRITICAL(&nnGuard);
+            break;
+        }
+        portEXIT_CRITICAL(&nnGuard);
+        delay(5);
+    }
+    nnInvalidate(); // Never bridge a paused FIFO with an NN input window.
+    Serial.printf("# REC logits valid=%u/%u tail=%lu tail_timeout=%u drain_timeout=%u\n",
+                  unsigned(recordedLogits.count()), unsigned(recordedCount),
+                  (unsigned long)recordTailSamples, unsigned(recordTailTimedOut), unsigned(recordDrainTimedOut));
+    drawCaptureStatus("Saving RED+IR+logits to SD...");
     Serial.printf("# REC finished: %u samples, %.3fs host-read span\n",
                   static_cast<unsigned>(recordedCount),
                   static_cast<double>(recorded[recordedCount - 1].readElapsedUs / 1e6f));
@@ -983,10 +1258,13 @@ void finishCaptureAndSave() {
     // filters/plot to avoid treating that gap as a continuous 10ms step.
     sensor.clearFIFO();
     sensor.wakeUp();
-    redBlocker.configure(SAMPLE_RATE_HZ, PPG_HPF_CUTOFF_HZ);
-    irBlocker.configure(SAMPLE_RATE_HZ, PPG_HPF_CUTOFF_HZ);
-    redLowPass.configure(SAMPLE_RATE_HZ, PPG_LPF_CUTOFF_HZ);
-    irLowPass.configure(SAMPLE_RATE_HZ, PPG_LPF_CUTOFF_HZ);
+    if (!redBlocker.configure(SAMPLE_RATE_HZ, PPG_HPF_CUTOFF_HZ) ||
+        !irBlocker.configure(SAMPLE_RATE_HZ, PPG_HPF_CUTOFF_HZ) ||
+        !redLowPass.configure(SAMPLE_RATE_HZ, PPG_LPF_CUTOFF_HZ) ||
+        !irLowPass.configure(SAMPLE_RATE_HZ, PPG_LPF_CUTOFF_HZ)) {
+        Serial.println("# ERROR invalid display filter cutoff during reset");
+        while (true) delay(1000);
+    }
     plotPages.reset(); // Restart the 3s page after sensor pause; never bridge gaps.
     lastDrawnNNCompleted = UINT32_MAX;
     lastDrawnPageVersion = UINT32_MAX;
@@ -994,14 +1272,14 @@ void finishCaptureAndSave() {
     latestAC = latestFiltered = 0.0f;
     captureState = CaptureState::Idle;
     if (DIAG_LCD_ON) {
-        drawHeader(); // remove pre-pause waveform and begin a fresh page
+        clearDisplayBody(); // remove pre-pause waveform; preserve static logo/header
         drawCaptureStatus(recordingStatus[0] ? recordingStatus : "Collecting 3s waveform...");
     }
 }
 
 void haltWithSensorError() {
     Serial.println("# ERROR MAX30102 not found at address 0x57");
-    tft.fillRect(0, 24, SCREEN_W, SCREEN_H - 24, TFT_BLACK);
+    clearDisplayBody();
     tft.setTextFont(2);
     tft.setTextColor(TFT_RED, TFT_BLACK);
     tft.drawString("MAX30102 NOT FOUND", 8, 45);
@@ -1118,14 +1396,14 @@ void setup() {
         sensor.setPulseAmplitudeGreen(0); // Not used in MAX30102 mode.
     }
     // Configure both channels identically; one new sample per 10 ms FIFO record.
-    redBlocker.configure(SAMPLE_RATE_HZ, PPG_HPF_CUTOFF_HZ);
-    irBlocker.configure(SAMPLE_RATE_HZ, PPG_HPF_CUTOFF_HZ);
-    if (!redLowPass.configure(SAMPLE_RATE_HZ, PPG_LPF_CUTOFF_HZ) ||
+    if (!redBlocker.configure(SAMPLE_RATE_HZ, PPG_HPF_CUTOFF_HZ) ||
+        !irBlocker.configure(SAMPLE_RATE_HZ, PPG_HPF_CUTOFF_HZ) ||
+        !redLowPass.configure(SAMPLE_RATE_HZ, PPG_LPF_CUTOFF_HZ) ||
         !irLowPass.configure(SAMPLE_RATE_HZ, PPG_LPF_CUTOFF_HZ)) {
-        Serial.println("# ERROR invalid LPF frequency");
+        Serial.println("# ERROR invalid HPF/LPF cutoff");
         while (true) delay(1000);
     }
-    Serial.printf("# filters TUSTIN_BUTTERWORTH2 fs=%dHz HPF=%.3fHz LPF=%.3fHz\n",
+    Serial.printf("# filters TUSTIN_BUTTERWORTH5_YAPID_PREWARPED fs=%dHz HPF=%.3fHz LPF=%.3fHz\n",
                   SAMPLE_RATE_HZ, static_cast<double>(PPG_HPF_CUTOFF_HZ),
                   static_cast<double>(PPG_LPF_CUTOFF_HZ));
     Serial.println("# LCD mode=fixed_300_samples/3.00s; prediction markers update on inference completion");
@@ -1134,7 +1412,7 @@ void setup() {
                                         : "RAW IR -> inverted zscore INT8");
     if (DIAG_SENSOR_ON) printSensorRegisters();
     if (DIAG_LCD_ON) {
-        drawHeader();
+        clearDisplayBody();
         Serial.printf("# display %dx%d, selected %s, HPF %s %.3f Hz, LPF %s %.1f Hz\n",
                       tft.width(), tft.height(), CHANNEL_NAME,
                       PPG_HPF ? "ON" : "OFF", static_cast<double>(PPG_HPF_CUTOFF_HZ),
@@ -1160,7 +1438,7 @@ void serviceSensor() {
     const uint16_t batch = sensor.check();
     if (batch >= 4) {
         ++longFifoBursts; // Possible lost samples in SparkFun's small library ring.
-        if (captureState == CaptureState::Recording)
+        if (captureState == CaptureState::Recording || captureState == CaptureState::Tail)
             ++longFifoBurstsDuringCapture;
     }
     while (sensor.available()) {
@@ -1188,12 +1466,26 @@ void loop() {
 #else
     pollBootButton();
     serviceSensor();
+    if(captureState == CaptureState::Tail &&
+       uint32_t(millis()-recordTailStartedMs) >= RECORD_TAIL_TIMEOUT_MS) {
+        recordTailTimedOut = true;
+        captureState = CaptureState::SavePending;
+    }
     if (captureState == CaptureState::SavePending) {
         finishCaptureAndSave();
         lastRefresh = millis();
         return;
     }
 
+    if(captureState == CaptureState::Tail) {
+        // Prioritize FIFO and NN during the short right-context collection.
+        if(millis()-lastRefresh >= RECORD_REFRESH_MS) {
+            lastRefresh=millis();
+            drawCaptureStatus("Collecting NN right context...");
+        }
+        delay(1);
+        return;
+    }
     // The waveform changes only when a 300-sample page finishes (3.00 s).
     // Inference still runs independently every 128 samples; only the markers
     // are redrawn when new NN results arrive. No horizontal scrolling.

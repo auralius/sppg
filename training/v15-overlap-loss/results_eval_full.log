@@ -1,0 +1,34 @@
+Evaluation on 178 recordings and 1068 windows
+Noodle2 batches=1068 arena=10496 parameters=10304 tile=4
+Noodle2 batches=1068 arena=10496 parameters=10304 tile=4
+Noodle2 batches=1068 arena=10496 parameters=10304 tile=4
+
+SYNTHETIC independent-seed: D F1 / D overlap / D candidate rate, per scenario
+          scenario              model  D_F1  D_recall  D_per_min  overlap_per_min  D_overlap_fraction
+  absent_diastolic overlap_lambda_020 0.000       NaN     22.461            3.581               0.159
+  absent_diastolic overlap_lambda_050 0.000       NaN     21.484            3.581               0.167
+  absent_diastolic       v15_original 0.000       NaN     22.461            5.859               0.261
+             clean overlap_lambda_020 0.996     1.000     82.682           25.065               0.303
+             clean overlap_lambda_050 0.994     1.000     83.008           25.391               0.306
+             clean       v15_original 0.996     0.996     82.031           26.367               0.321
+          familiar overlap_lambda_020 0.917     0.937     85.938           29.948               0.348
+          familiar overlap_lambda_050 0.914     0.929     84.961           28.971               0.341
+          familiar       v15_original 0.915     0.937     86.263           29.297               0.340
+        high_noise overlap_lambda_020 0.875     0.898     86.914           32.227               0.371
+        high_noise overlap_lambda_050 0.894     0.913     86.263           32.552               0.377
+        high_noise       v15_original 0.883     0.906     86.914           31.576               0.363
+        noise_only overlap_lambda_020 0.000       NaN     39.062            4.883               0.125
+        noise_only overlap_lambda_050 0.000       NaN     36.133            4.232               0.117
+        noise_only       v15_original 0.000       NaN     40.365            4.883               0.121
+shifted_morphology overlap_lambda_020 0.873     0.876     82.031           17.578               0.214
+shifted_morphology overlap_lambda_050 0.880     0.884     82.031           14.974               0.183
+shifted_morphology       v15_original 0.871     0.880     83.008           16.602               0.200
+    weak_diastolic overlap_lambda_020 0.921     0.921     82.357            2.930               0.036
+    weak_diastolic overlap_lambda_050 0.923     0.921     82.031            2.930               0.036
+    weak_diastolic       v15_original 0.925     0.929     83.008            4.232               0.051
+
+REAL (UNLABELED; detection frequency only, NOT accuracy)
+             model  S_per_min  D_per_min  overlap_per_min  D_overlap_fraction
+overlap_lambda_020     62.500     64.062           15.625               0.244
+overlap_lambda_050     62.500     63.281           16.406               0.259
+      v15_original     61.719     64.062           16.406               0.256

@@ -1,0 +1,1 @@
+PASS: 65536 logit pairs, palette, line color, gaps, clear, wraparound, eviction; worst score error 0.0019672; history 1096 bytes, LUTs 1024 bytes

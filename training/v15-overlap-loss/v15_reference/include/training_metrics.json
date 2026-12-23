@@ -1,0 +1,169 @@
+{
+  "original_fp32_weighted_bce": 0.6268275843809048,
+  "negative_aware_fp32_weighted_bce": 0.5630132569683095,
+  "initial_fakequant_weighted_bce": 0.5654442198574543,
+  "final_qat_weighted_bce": 0.5610342703262965,
+  "train_windows": 1800,
+  "val_windows": 600,
+  "cases_train": {
+    "dual": 600,
+    "weak": 465,
+    "systolic_only": 525,
+    "noise_only": 210
+  },
+  "cases_val": {
+    "dual": 195,
+    "weak": 135,
+    "systolic_only": 195,
+    "noise_only": 75
+  },
+  "real_unlabelled_calibration_windows": 0,
+  "training_history": [
+    {
+      "stage": "FP32",
+      "epoch": 1,
+      "train_loss": 0.621479267279307,
+      "val_loss": 0.5875783784128725,
+      "by_case": {
+        "dual": 0.77071,
+        "weak": 0.77533,
+        "systolic_only": 0.40063,
+        "noise_only": 0.25954
+      }
+    },
+    {
+      "stage": "FP32",
+      "epoch": 2,
+      "train_loss": 0.601962588098314,
+      "val_loss": 0.578378145682315,
+      "by_case": {
+        "dual": 0.76809,
+        "weak": 0.77103,
+        "systolic_only": 0.39113,
+        "noise_only": 0.22519
+      }
+    },
+    {
+      "stage": "FP32",
+      "epoch": 3,
+      "train_loss": 0.5935578780704075,
+      "val_loss": 0.5720905290047328,
+      "by_case": {
+        "dual": 0.77159,
+        "weak": 0.7765,
+        "systolic_only": 0.37647,
+        "noise_only": 0.19406
+      }
+    },
+    {
+      "stage": "FP32",
+      "epoch": 4,
+      "train_loss": 0.5879920678668552,
+      "val_loss": 0.5677519405509035,
+      "by_case": {
+        "dual": 0.77058,
+        "weak": 0.77234,
+        "systolic_only": 0.37219,
+        "noise_only": 0.18061
+      }
+    },
+    {
+      "stage": "FP32",
+      "epoch": 5,
+      "train_loss": 0.5836618248621622,
+      "val_loss": 0.5655592668304841,
+      "by_case": {
+        "dual": 0.77635,
+        "weak": 0.78146,
+        "systolic_only": 0.36111,
+        "noise_only": 0.16047
+      }
+    },
+    {
+      "stage": "FP32",
+      "epoch": 6,
+      "train_loss": 0.5802881464693281,
+      "val_loss": 0.5630132569683095,
+      "by_case": {
+        "dual": 0.77318,
+        "weak": 0.77613,
+        "systolic_only": 0.36206,
+        "noise_only": 0.15545
+      }
+    },
+    {
+      "stage": "QAT",
+      "epoch": 1,
+      "train_loss": 0.5811109092500475,
+      "val_loss": 0.5651484425676365,
+      "by_case": {
+        "dual": 0.78174,
+        "weak": 0.78431,
+        "systolic_only": 0.35836,
+        "noise_only": 0.14516
+      }
+    },
+    {
+      "stage": "QAT",
+      "epoch": 2,
+      "train_loss": 0.5797373543845282,
+      "val_loss": 0.5638104366759459,
+      "by_case": {
+        "dual": 0.7766,
+        "weak": 0.78076,
+        "systolic_only": 0.3605,
+        "noise_only": 0.14867
+      }
+    },
+    {
+      "stage": "QAT",
+      "epoch": 3,
+      "train_loss": 0.578169264263577,
+      "val_loss": 0.5627700753509999,
+      "by_case": {
+        "dual": 0.7739,
+        "weak": 0.77954,
+        "systolic_only": 0.36113,
+        "noise_only": 0.1479
+      }
+    },
+    {
+      "stage": "QAT",
+      "epoch": 4,
+      "train_loss": 0.5776622782813178,
+      "val_loss": 0.5617865146820744,
+      "by_case": {
+        "dual": 0.77583,
+        "weak": 0.78089,
+        "systolic_only": 0.35795,
+        "noise_only": 0.14085
+      }
+    },
+    {
+      "stage": "QAT",
+      "epoch": 5,
+      "train_loss": 0.5765173644489712,
+      "val_loss": 0.5610342703262965,
+      "by_case": {
+        "dual": 0.7745,
+        "weak": 0.78063,
+        "systolic_only": 0.3578,
+        "noise_only": 0.13917
+      }
+    },
+    {
+      "stage": "QAT",
+      "epoch": 6,
+      "train_loss": 0.5759577324655321,
+      "val_loss": 0.5613082899712026,
+      "by_case": {
+        "dual": 0.7759,
+        "weak": 0.78316,
+        "systolic_only": 0.35657,
+        "noise_only": 0.13636
+      }
+    }
+  ],
+  "original_testvector_fp32_error": 4.470348358154297e-07,
+  "caution": "Synthetic generator domain. D means the SECOND GAUSSIAN component center; not a clinically verified diastolic wave."
+}

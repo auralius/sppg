@@ -1,0 +1,152 @@
+{
+  "experiment": "frozen_v18_to_v2_27_recordings_candidate",
+  "source_review_sha256": "38ce1cc97c27a48bc46951fb615aa6fb46b8cd3bd85e512d7302593557469963",
+  "heldout_selection": "Original 5 frozen evaluation recordings + new PPG0031.CSV held out; all 6 full recordings",
+  "heldout_recordings": [
+    "PPG0001.CSV",
+    "PPG0022.CSV",
+    "PPG0002.CSV",
+    "PPG0010.CSV",
+    "PPG0007.CSV",
+    "PPG0031.CSV"
+  ],
+  "train_recordings": [
+    "PPG0003.CSV",
+    "PPG0004.CSV",
+    "PPG0005.CSV",
+    "PPG0006.CSV",
+    "PPG0008.CSV",
+    "PPG0009.CSV",
+    "PPG0011.CSV",
+    "PPG0012.CSV",
+    "PPG0013.CSV",
+    "PPG0014.CSV",
+    "PPG0015.CSV",
+    "PPG0016.CSV",
+    "PPG0017.CSV",
+    "PPG0018.CSV",
+    "PPG0019.CSV",
+    "PPG0020.CSV",
+    "PPG0021.CSV",
+    "PPG0023.CSV",
+    "PPG0030.CSV",
+    "PPG0032.CSV",
+    "PPG0033.CSV"
+  ],
+  "synthetic_windows_train": 1800,
+  "synthetic_windows_val": 600,
+  "real_windows_train": 147,
+  "real_windows_holdout": 42,
+  "real_repeat": 4,
+  "real_training_S_supervision": 136,
+  "real_training_D_supervision": 124,
+  "epochs": 3,
+  "lr": 1e-05,
+  "lambda": 0.5,
+  "guard": 8,
+  "baseline_real_holdout": {
+    "windows": 42,
+    "weighted_bce": 0.42017555236816406,
+    "overlap": 0.05352361872792244,
+    "S_masked_BCE": 0.4870407886994191,
+    "D_masked_BCE": 0.347738160027398,
+    "S_supervised_windows": 39,
+    "D_supervised_windows": 36
+  },
+  "baseline_synthetic_val": {
+    "windows": 600,
+    "weighted_bce": 0.5624722027778626,
+    "overlap": 0.030331325978040696,
+    "S_masked_BCE": 0.524555123647054,
+    "D_masked_BCE": 0.6003892596562703,
+    "S_supervised_windows": 600,
+    "D_supervised_windows": 600
+  },
+  "final_real_holdout": {
+    "windows": 42,
+    "weighted_bce": 0.39576390385627747,
+    "overlap": 0.04398130998015404,
+    "S_masked_BCE": 0.4640339582394331,
+    "D_masked_BCE": 0.32180465592278373,
+    "S_supervised_windows": 39,
+    "D_supervised_windows": 36
+  },
+  "final_synthetic_val": {
+    "windows": 600,
+    "weighted_bce": 0.5626898050308228,
+    "overlap": 0.029241855591535568,
+    "S_masked_BCE": 0.524776062965393,
+    "D_masked_BCE": 0.6006035645802815,
+    "S_supervised_windows": 600,
+    "D_supervised_windows": 600
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5735067103675862,
+      "heldout_real": {
+        "windows": 42,
+        "weighted_bce": 0.4088118076324463,
+        "overlap": 0.04869497939944267,
+        "S_masked_BCE": 0.4777474036583534,
+        "D_masked_BCE": 0.3341315057542589,
+        "S_supervised_windows": 39,
+        "D_supervised_windows": 36
+      },
+      "synthetic_val": {
+        "windows": 600,
+        "weighted_bce": 0.5634602189064026,
+        "overlap": 0.02947355329990387,
+        "S_masked_BCE": 0.5246630318959554,
+        "D_masked_BCE": 0.6022574202219645,
+        "S_supervised_windows": 600,
+        "D_supervised_windows": 600
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5717210593934434,
+      "heldout_real": {
+        "windows": 42,
+        "weighted_bce": 0.40303492546081543,
+        "overlap": 0.04674791172146797,
+        "S_masked_BCE": 0.4702905019124349,
+        "D_masked_BCE": 0.33017463154262966,
+        "S_supervised_windows": 39,
+        "D_supervised_windows": 36
+      },
+      "synthetic_val": {
+        "windows": 600,
+        "weighted_bce": 0.561813759803772,
+        "overlap": 0.029748335480690002,
+        "S_masked_BCE": 0.5248221015930176,
+        "D_masked_BCE": 0.5988054243723552,
+        "S_supervised_windows": 600,
+        "D_supervised_windows": 600
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5699124389158022,
+      "heldout_real": {
+        "windows": 42,
+        "weighted_bce": 0.39576390385627747,
+        "overlap": 0.04398130998015404,
+        "S_masked_BCE": 0.4640339582394331,
+        "D_masked_BCE": 0.32180465592278373,
+        "S_supervised_windows": 39,
+        "D_supervised_windows": 36
+      },
+      "synthetic_val": {
+        "windows": 600,
+        "weighted_bce": 0.5626898050308228,
+        "overlap": 0.029241855591535568,
+        "S_masked_BCE": 0.524776062965393,
+        "D_masked_BCE": 0.6006035645802815,
+        "S_supervised_windows": 600,
+        "D_supervised_windows": 600
+      }
+    }
+  ],
+  "caution": "S pseudo-labeled except explicitly reviewed; D human reviewed but not second-annotator validated; heldout is within-person by recording, not independent subjects; v18 frozen model already trained on some original records."
+}

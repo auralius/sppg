@@ -1,0 +1,315 @@
+{
+  "source": "Frozen v18 23-recording real fine-tuned QAT checkpoint, further fine-tuned on original 23 + 3 new MAX30102 recordings; PPG0031 held out",
+  "status": "EXPERIMENTAL v2 CANDIDATE; DO NOT replace frozen firmware without validation",
+  "model": "six Conv1D, implemented as 1xK Conv2D, CHW",
+  "input_shape": [
+    1,
+    1,
+    256
+  ],
+  "output_shape": [
+    2,
+    1,
+    256
+  ],
+  "input_preprocess": "-raw IR; z score within each 256-sample window",
+  "output_semantics": "raw INT8 logits for systolic,diastolic; NO SIGMOID",
+  "input_scale": 0.04900991334689883,
+  "output_scale": 0.13460579519196755,
+  "calibration": [
+    {
+      "name": "input",
+      "p_abs": 5.186882495880127,
+      "max_abs": 5.402719974517822,
+      "scale": 0.04900991334689883
+    },
+    {
+      "name": "conv1",
+      "p_abs": 4.088723659515381,
+      "max_abs": 6.426060199737549,
+      "scale": 0.05161087719474252
+    },
+    {
+      "name": "conv2",
+      "p_abs": 5.677057266235352,
+      "max_abs": 8.7098970413208,
+      "scale": 0.06995350379643478
+    },
+    {
+      "name": "conv3",
+      "p_abs": 8.101784706115723,
+      "max_abs": 12.521851539611816,
+      "scale": 0.1005692013417642
+    },
+    {
+      "name": "conv4",
+      "p_abs": 14.509957313537598,
+      "max_abs": 22.72920036315918,
+      "scale": 0.18254948323167214
+    },
+    {
+      "name": "conv5",
+      "p_abs": 13.244495391845703,
+      "max_abs": 16.5479793548584,
+      "scale": 0.1329050310390202
+    },
+    {
+      "name": "conv6",
+      "p_abs": 14.245779991149902,
+      "max_abs": 15.850695610046387,
+      "scale": 0.13460579519196755
+    }
+  ],
+  "metrics": {
+    "experiment": "frozen_v18_to_v2_27_recordings_candidate",
+    "source_review_sha256": "38ce1cc97c27a48bc46951fb615aa6fb46b8cd3bd85e512d7302593557469963",
+    "heldout_selection": "Original 5 frozen evaluation recordings + new PPG0031.CSV held out; all 6 full recordings",
+    "heldout_recordings": [
+      "PPG0001.CSV",
+      "PPG0022.CSV",
+      "PPG0002.CSV",
+      "PPG0010.CSV",
+      "PPG0007.CSV",
+      "PPG0031.CSV"
+    ],
+    "train_recordings": [
+      "PPG0003.CSV",
+      "PPG0004.CSV",
+      "PPG0005.CSV",
+      "PPG0006.CSV",
+      "PPG0008.CSV",
+      "PPG0009.CSV",
+      "PPG0011.CSV",
+      "PPG0012.CSV",
+      "PPG0013.CSV",
+      "PPG0014.CSV",
+      "PPG0015.CSV",
+      "PPG0016.CSV",
+      "PPG0017.CSV",
+      "PPG0018.CSV",
+      "PPG0019.CSV",
+      "PPG0020.CSV",
+      "PPG0021.CSV",
+      "PPG0023.CSV",
+      "PPG0030.CSV",
+      "PPG0032.CSV",
+      "PPG0033.CSV"
+    ],
+    "synthetic_windows_train": 1800,
+    "synthetic_windows_val": 600,
+    "real_windows_train": 147,
+    "real_windows_holdout": 42,
+    "real_repeat": 4,
+    "real_training_S_supervision": 136,
+    "real_training_D_supervision": 124,
+    "epochs": 3,
+    "lr": 1e-05,
+    "lambda": 0.5,
+    "guard": 8,
+    "baseline_real_holdout": {
+      "windows": 42,
+      "weighted_bce": 0.42017555236816406,
+      "overlap": 0.05352361872792244,
+      "S_masked_BCE": 0.4870407886994191,
+      "D_masked_BCE": 0.347738160027398,
+      "S_supervised_windows": 39,
+      "D_supervised_windows": 36
+    },
+    "baseline_synthetic_val": {
+      "windows": 600,
+      "weighted_bce": 0.5624722027778626,
+      "overlap": 0.030331325978040696,
+      "S_masked_BCE": 0.524555123647054,
+      "D_masked_BCE": 0.6003892596562703,
+      "S_supervised_windows": 600,
+      "D_supervised_windows": 600
+    },
+    "final_real_holdout": {
+      "windows": 42,
+      "weighted_bce": 0.39576390385627747,
+      "overlap": 0.04398130998015404,
+      "S_masked_BCE": 0.4640339582394331,
+      "D_masked_BCE": 0.32180465592278373,
+      "S_supervised_windows": 39,
+      "D_supervised_windows": 36
+    },
+    "final_synthetic_val": {
+      "windows": 600,
+      "weighted_bce": 0.5626898050308228,
+      "overlap": 0.029241855591535568,
+      "S_masked_BCE": 0.524776062965393,
+      "D_masked_BCE": 0.6006035645802815,
+      "S_supervised_windows": 600,
+      "D_supervised_windows": 600
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5735067103675862,
+        "heldout_real": {
+          "windows": 42,
+          "weighted_bce": 0.4088118076324463,
+          "overlap": 0.04869497939944267,
+          "S_masked_BCE": 0.4777474036583534,
+          "D_masked_BCE": 0.3341315057542589,
+          "S_supervised_windows": 39,
+          "D_supervised_windows": 36
+        },
+        "synthetic_val": {
+          "windows": 600,
+          "weighted_bce": 0.5634602189064026,
+          "overlap": 0.02947355329990387,
+          "S_masked_BCE": 0.5246630318959554,
+          "D_masked_BCE": 0.6022574202219645,
+          "S_supervised_windows": 600,
+          "D_supervised_windows": 600
+        }
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5717210593934434,
+        "heldout_real": {
+          "windows": 42,
+          "weighted_bce": 0.40303492546081543,
+          "overlap": 0.04674791172146797,
+          "S_masked_BCE": 0.4702905019124349,
+          "D_masked_BCE": 0.33017463154262966,
+          "S_supervised_windows": 39,
+          "D_supervised_windows": 36
+        },
+        "synthetic_val": {
+          "windows": 600,
+          "weighted_bce": 0.561813759803772,
+          "overlap": 0.029748335480690002,
+          "S_masked_BCE": 0.5248221015930176,
+          "D_masked_BCE": 0.5988054243723552,
+          "S_supervised_windows": 600,
+          "D_supervised_windows": 600
+        }
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.5699124389158022,
+        "heldout_real": {
+          "windows": 42,
+          "weighted_bce": 0.39576390385627747,
+          "overlap": 0.04398130998015404,
+          "S_masked_BCE": 0.4640339582394331,
+          "D_masked_BCE": 0.32180465592278373,
+          "S_supervised_windows": 39,
+          "D_supervised_windows": 36
+        },
+        "synthetic_val": {
+          "windows": 600,
+          "weighted_bce": 0.5626898050308228,
+          "overlap": 0.029241855591535568,
+          "S_masked_BCE": 0.524776062965393,
+          "D_masked_BCE": 0.6006035645802815,
+          "S_supervised_windows": 600,
+          "D_supervised_windows": 600
+        }
+      }
+    ],
+    "caution": "S pseudo-labeled except explicitly reviewed; D human reviewed but not second-annotator validated; heldout is within-person by recording, not independent subjects; v18 frozen model already trained on some original records."
+  },
+  "parameter_bytes": 10304,
+  "activation_estimate": "measure actual arena_bytes() using C++ host test",
+  "golden_names": [
+    "notebook_fp32_golden_input",
+    "synthetic_0",
+    "synthetic_1"
+  ],
+  "layers": [
+    {
+      "name": "conv1",
+      "weight_shape": [
+        8,
+        1,
+        15
+      ],
+      "weights": 120,
+      "outputs": 8,
+      "multiplier": 2123024075,
+      "shift": -8,
+      "weight_scale": 0.00406670241843997,
+      "input_scale": 0.04900991334689883,
+      "output_scale": 0.05161087719474252
+    },
+    {
+      "name": "conv2",
+      "weight_shape": [
+        16,
+        8,
+        15
+      ],
+      "weights": 1920,
+      "outputs": 16,
+      "multiplier": 1384105138,
+      "shift": -7,
+      "weight_scale": 0.00682491861929105,
+      "input_scale": 0.05161087719474252,
+      "output_scale": 0.06995350379643478
+    },
+    {
+      "name": "conv3",
+      "weight_shape": [
+        16,
+        16,
+        15
+      ],
+      "weights": 3840,
+      "outputs": 16,
+      "multiplier": 1202611389,
+      "shift": -7,
+      "weight_scale": 0.0062898603949959825,
+      "input_scale": 0.06995350379643478,
+      "output_scale": 0.1005692013417642
+    },
+    {
+      "name": "conv4",
+      "weight_shape": [
+        16,
+        16,
+        15
+      ],
+      "weights": 3840,
+      "outputs": 16,
+      "multiplier": 1731765825,
+      "shift": -8,
+      "weight_scale": 0.00571787873591025,
+      "input_scale": 0.1005692013417642,
+      "output_scale": 0.18254948323167214
+    },
+    {
+      "name": "conv5",
+      "weight_shape": [
+        16,
+        16,
+        1
+      ],
+      "weights": 256,
+      "outputs": 16,
+      "multiplier": 1670882329,
+      "shift": -6,
+      "weight_scale": 0.008851091692766806,
+      "input_scale": 0.18254948323167214,
+      "output_scale": 0.1329050310390202
+    },
+    {
+      "name": "conv6",
+      "weight_shape": [
+        2,
+        16,
+        1
+      ],
+      "weights": 32,
+      "outputs": 2,
+      "multiplier": 1975909135,
+      "shift": -7,
+      "weight_scale": 0.007280303267982062,
+      "input_scale": 0.1329050310390202,
+      "output_scale": 0.13460579519196755
+    }
+  ],
+  "data_provenance": "manual_review_v2.json + supervision masks from real_256_windows_reviewed_v2.csv; grouped 6-recording holdout"
+}

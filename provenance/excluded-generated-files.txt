@@ -1,0 +1,757 @@
+firmware/.pio/libdeps/ir/integrity.dat
+firmware/.pio/libdeps/ir/TFT_eSPI/library.properties
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setup_Select.h
+firmware/.pio/libdeps/ir/TFT_eSPI/.github/ISSUE_TEMPLATE/issue-template.md
+firmware/.pio/libdeps/ir/TFT_eSPI/library.json
+firmware/.pio/libdeps/ir/TFT_eSPI/Extensions/Button.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/Extensions/Sprite.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/Extensions/Touch.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/Extensions/Touch.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Extensions/Button.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Extensions/Sprite.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Extensions/Smooth_font.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Extensions/Smooth_font.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_eSPI.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/.gitattributes
+firmware/.pio/libdeps/ir/TFT_eSPI/Kconfig
+firmware/.pio/libdeps/ir/TFT_eSPI/CMakeLists.txt
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_eSPI.h
+firmware/.pio/libdeps/ir/TFT_eSPI/.piopm
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_config.h
+firmware/.pio/libdeps/ir/TFT_eSPI/README.md
+firmware/.pio/libdeps/ir/TFT_eSPI/license.txt
+firmware/.pio/libdeps/ir/TFT_eSPI/keywords.txt
+firmware/.pio/libdeps/ir/TFT_eSPI/README.txt
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setup.h
+firmware/.pio/libdeps/ir/TFT_eSPI/.gitignore
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_ESP32_C3.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_ESP32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_RP2040.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_Generic.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_RP2040.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_ESP32_S3.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/pio_8bit_parallel.pio.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/pio_8bit_parallel_18bpp.pio.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_STM32.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/pio_SPI.pio.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_ESP8266.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_ESP8266.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_Generic.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/pio_SPI_18bit.pio.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_ESP32.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/pio_16bit_parallel.pio.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_ESP32_S3.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_ESP32_C3.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Processors/TFT_eSPI_STM32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font72x53rle.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font16.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font32rle.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font7srle.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font32rle.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font72rle.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font7srle.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font64rle.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font72rle.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font72x53rle.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font16.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/glcdfont.c
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Font64rle.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/TrueType/Not_yet_supported.txt
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoBold24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifItalic18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansOblique24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoOblique12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifItalic9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerif18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoBold12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMono12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifBold12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansBold18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifItalic24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMono9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerif9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansBold12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifBold18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoOblique18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansOblique12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansOblique9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/print.txt
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoOblique24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSans9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMono18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSans18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMono24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifItalic12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerif12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoOblique9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/gfxfont.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansOblique18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoBold18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/license.txt
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansBold9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoBoldOblique12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/TomThumb.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSans12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSans24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique12pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansBold24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeMonoBold9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifBoldItalic18pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifBold24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSansBoldOblique24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerif24pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/GFXFF/FreeSerifBold9pt7b.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Custom/Satisfy_24.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Custom/Orbitron_Light_32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Custom/Orbitron_Light_24.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Custom/Yellowtail_32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Fonts/Custom/Roboto_Thin_24.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/S6D02A1_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9163_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/HX8357B_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/RM68120_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7735_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7735_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/SSD1963_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9225_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7789_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9163_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/RM68140_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/S6D02A1_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/RM68120_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9488_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/HX8357D_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/HX8357C_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/RM68140_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/SSD1351_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9341_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7796_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9488_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7789_2_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9486_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/SSD1351_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/GC9A01_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/GC9A01_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9341_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7735_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9225_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/RM68140_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/S6D02A1_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9163_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9488_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9341_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/HX8357B_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/R61581_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7789_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/SSD1351_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/R61581_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/R61581_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7796_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/HX8357D_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9225_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7796_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/SSD1963_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9486_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7789_2_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9481_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/EPD_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9481_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9486_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ILI9481_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/HX8357B_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/GC9A01_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7789_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/HX8357C_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/HX8357D_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/ST7789_2_Defines.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/RM68120_Rotation.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/SSD1963_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/TFT_Drivers/HX8357C_Init.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Tools/bmp2array4bit/star.bmp
+firmware/.pio/libdeps/ir/TFT_eSPI/Tools/bmp2array4bit/README.md
+firmware/.pio/libdeps/ir/TFT_eSPI/Tools/bmp2array4bit/bmp2array4bit.py
+firmware/.pio/libdeps/ir/TFT_eSPI/Tools/Screenshot_client/Screenshot_client.pde
+firmware/.pio/libdeps/ir/TFT_eSPI/Tools/Create_Smooth_Font/Create_font/data/Final-Frontier.ttf
+firmware/.pio/libdeps/ir/TFT_eSPI/Tools/Create_Smooth_Font/Create_font/FontFiles/Final-Frontier28.h
+firmware/.pio/libdeps/ir/TFT_eSPI/Tools/Create_Smooth_Font/Create_font/Create_font.pde
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Viewport_graphicstest/Viewport_graphicstest.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/On_Off_Button/On_Off_Button.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Viewport_Demo/Viewport_Demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Viewport_Demo/Viewport_commands.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/alphaBlend_Test/alphaBlend_Test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/TFT_SPIFFS_BMP/TFT_SPIFFS_BMP.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/TFT_SPIFFS_BMP/data/parrot.bmp
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/TFT_SPIFFS_BMP/BMP_functions.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Gradient_Fill/Gradient_Fill.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Julia_Set/Julia_Set.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/TFT_Button_Label_Datum/TFT_Button_Label_Datum.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/user_bat.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/data/defaultEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/data/goatEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/data/noScleraEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/data/doeEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/data/dragonEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/data/logo.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/data/terminatorEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/data/owlEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/data/naugaEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/data/catEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/data/newtEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/Animated_Eyes_1.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/eye_functions.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/config.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/user.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_1/user_xmas.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/TFT_Flash_Bitmap/Close.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/TFT_Flash_Bitmap/TFT_Flash_Bitmap.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/TFT_Flash_Bitmap/Alert.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/TFT_Flash_Bitmap/Info.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Local_Custom_Fonts/MyFont.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Local_Custom_Fonts/Local_Custom_Fonts.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/ESP8266_uncannyEyes/defaultEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/ESP8266_uncannyEyes/goatEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/ESP8266_uncannyEyes/noScleraEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/ESP8266_uncannyEyes/dragonEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/ESP8266_uncannyEyes/screenshotToConsole.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/ESP8266_uncannyEyes/ESP8266_uncannyEyes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/drawXBitmap/xbm.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/drawXBitmap/drawXBitmap.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/ESP32_SDcard_jpeg/ESP32_SDcard_jpeg.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/TFT_Screen_Capture/processing_sketch.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/TFT_Screen_Capture/screenServer.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/TFT_Screen_Capture/TFT_Screen_Capture.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/user_bat.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/data/defaultEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/data/goatEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/data/noScleraEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/data/doeEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/data/dragonEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/data/logo.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/data/terminatorEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/data/owlEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/data/naugaEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/data/catEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/data/newtEye.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/eye_functions.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/config.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/user.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/wiring.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/Animated_Eyes_2.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Animated_Eyes_2/user_xmas.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Generic/Touch_calibrate/Touch_calibrate.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/ePaper/Floyd_Steinberg/SPIFFS.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/ePaper/Floyd_Steinberg/EPD_Support.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/ePaper/Floyd_Steinberg/data/Tiger.bmp
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/ePaper/Floyd_Steinberg/data/TestCard.bmp
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/ePaper/Floyd_Steinberg/Floyd_Steinberg.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/ePaper/Floyd_Steinberg/Floyd_Steinberg_BMP.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/DMA test/SpriteRotatingCube/SpriteRotatingCube.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/DMA test/Flash_Jpg_DMA/Flash_Jpg_DMA.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/DMA test/Flash_Jpg_DMA/panda.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/DMA test/Bouncy_Circles/Bouncy_Circles.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/DMA test/boing_ball/boing_ball.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/DMA test/boing_ball/graphic.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Graphics/Draw_Arc/Draw_Arc.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Graphics/Smooth_Graphics_Demo/Smooth_Graphics_Demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Graphics/Arc_meter_demo/Arc_meter_demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Graphics/Arc_meter_demo/NotoSans_Bold.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Graphics/Smooth_Rounded_Rectangles/Smooth_Rounded_Rectangles.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Graphics/Colour_Wheel/Colour_Wheel.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Graphics/Draw_Smooth_Circles/Draw_Smooth_Circles.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Graphics/Smooth_Arc/Smooth_Arc.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Graphics/Anti-aliased_Clock/NotoSansBold15.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Graphics/Anti-aliased_Clock/NTP_Time.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Graphics/Anti-aliased_Clock/Anti-aliased_Clock.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Matrix/TFT_Matrix.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Print_Test/TFT_Print_Test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Meter_linear/TFT_Meter_linear.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Pie_Chart/TFT_Pie_Chart.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Rainbow_one_lib/TFT_Rainbow_one_lib.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Terminal/TFT_Terminal.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_ArcFill/TFT_ArcFill.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_graphicstest_one_lib/TFT_graphicstest_one_lib.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/Cellular_Automata/Cellular_Automata.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Char_times/TFT_Char_times.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Mandlebrot/TFT_Mandlebrot.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Spiro/TFT_Spiro.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/UTFT_demo/UTFT_demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Ellipse/TFT_Ellipse.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Float_Test/TFT_Float_Test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Pong/TFT_Pong.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_FillArcSpiral/TFT_FillArcSpiral.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_String_Align/TFT_String_Align.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Starfield/TFT_Starfield.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_graphicstest_PDQ/TFT_graphicstest_PDQ.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/Free_Font_Demo/Free_Font_Demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/Free_Font_Demo/Free_Fonts.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Clock_Digital/TFT_Clock_Digital.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/RLE_Font_test/RLE_Font_test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Meters/TFT_Meters.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Custom_Fonts/TFT_Custom_Fonts.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Read_Reg/TFT_Read_Reg.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/All_Free_Fonts_Demo/All_Free_Fonts_Demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/All_Free_Fonts_Demo/Free_Fonts.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/TFT_Clock/TFT_Clock.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/Keypad_240x320/Keypad_240x320.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/320 x 240/Read_ID_bitbash/Read_ID_bitbash.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/GUI Widgets/Sliders/Slider_demo/Slider_demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/GUI Widgets/Sliders/Slider_demo/Free_Fonts.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/GUI Widgets/Graphs/Graph_demo_2/Graph_demo_2.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/GUI Widgets/Graphs/Graph_demo_1/Graph_demo_1.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/GUI Widgets/Meters/Analogue_meters/Analogue_meters.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/GUI Widgets/Buttons/Button_demo/Button_demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/GUI Widgets/Buttons/Button_demo/Free_Fonts.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_scroll_4bit/Sprite_scroll_4bit.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Transparent_Sprite_Demo/Transparent_Sprite_Demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Rotated_Sprite_2/Rotated_Sprite_2.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_RLE_Font_test/Sprite_RLE_Font_test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/One_bit_Sprite_Demo/One_bit_Sprite_Demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_scroll_16bit/Sprite_scroll_16bit.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Orrery/Orrery.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Orrery/astronomy.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Orrery/astronomy.c
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_image_4bit/sample_images.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_image_4bit/starImage.cpp
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_image_4bit/Sprite_image_4bit.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_draw_4bit/Sprite_draw_4bit.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_draw/Sprite_draw.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_TFT_Rainbow/Sprite_TFT_Rainbow.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_scroll_wrap_1bit/Sprite_scroll_wrap_1bit.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_scroll_1bit/Sprite_scroll_1bit.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Rotated_Sprite_1/Rotated_Sprite_1.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Rotated_Sprite_3/Rotated_Sprite_3.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_scroll/Sprite_scroll.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Animated_dial/Animated_dial.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Animated_dial/NotoSansBold36.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Animated_dial/dial.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Transparent_Sprite_Demo_4bit/Transparent_Sprite_Demo_4bit.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/Sprite_scroll_8bit/Sprite_scroll_8bit.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Sprite/One_bit_Yin_Yang/One_bit_Yin_Yang.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_Print_Test/TFT_Print_Test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_flash_jpg/jpeg2.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_flash_jpg/jpeg3.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_flash_jpg/jpeg1.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_flash_jpg/TFT_flash_jpg.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_flash_jpg/jpeg4.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_Char_times/TFT_Char_times.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/UTFT_demo_fast/UTFT_demo_fast.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_Ellipse/TFT_Ellipse.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_Meter_5/TFT_Meter_5.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_graphicstest_PDQ3/TFT_graphicstest_PDQ3.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_Clock_Digital/TFT_Clock_Digital.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_Rainbow/TFT_Rainbow.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/RLE_Font_test/RLE_Font_test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_graphicstest_small/TFT_graphicstest_small.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/Pong_v3/Pong_v3.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/TFT_Clock/TFT_Clock.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/160 x 128/Arduino_Life/Arduino_Life.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Smooth_font_reading_TFT/NotoSansBold36.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Smooth_font_reading_TFT/NotoSansBold15.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Smooth_font_reading_TFT/Smooth_font_reading_TFT.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Unicode_test/Latin_Hiragana_24.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Unicode_test/data/Latin-Hiragana-24.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Unicode_test/data/Final-Frontier-28.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Unicode_test/data/Unicode-Test-72.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Unicode_test/Final_Frontier_28.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Unicode_test/Unicode_test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Unicode_test/Unicode_Test_72.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_1_Array/NotoSansBold36.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_1_Array/Font_Demo_1_Array.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_1_Array/NotoSansBold15.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_1_Array/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_4_Array/NotoSansBold36.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_4_Array/NotoSansBold15.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_4_Array/Font_Demo_4_Array.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_4_Array/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Print_Smooth_Font/Final_Frontier_28.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Print_Smooth_Font/Print_Smooth_Font.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Smooth_font_gradient/NotoSansBold36.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Smooth_font_gradient/NotoSansBold15.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Smooth_font_gradient/Smooth_font_gradient.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_3_Array/Font_Demo_3_Array.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_3_Array/NotoSansBold36.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_3_Array/NotoSansBold15.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_3_Array/NotoSansMonoSCB20.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_3_Array/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_2_Array/NotoSansBold36.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_2_Array/NotoSansBold15.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_2_Array/Font_Demo_2_Array.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/FLASH_Array/Font_Demo_2_Array/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Smooth_font_reading_TFT/Smooth_font_reading_TFT.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Smooth_font_reading_TFT/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Smooth_font_reading_TFT/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Unicode_test/LittleFS_functions.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Unicode_test/data/Latin-Hiragana-24.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Unicode_test/data/Final-Frontier-28.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Unicode_test/data/Unicode-Test-72.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Unicode_test/Unicode_test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_4/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_4/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_4/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_4/Font_Demo_4.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_3/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_3/data/NotoSansMonoSCB20.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_3/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_3/Font_Demo_3.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_3/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Print_Smooth_Font/data/Final-Frontier-28.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Print_Smooth_Font/Print_Smooth_Font.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_2/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_2/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_2/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_2/Font_Demo_2.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Smooth_font_gradient/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Smooth_font_gradient/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Smooth_font_gradient/Smooth_font_gradient.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_1/Font_Demo_1.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_1/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_1/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/LittleFS/Font_Demo_1/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Smooth_font_reading_TFT/Smooth_font_reading_TFT.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Smooth_font_reading_TFT/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Smooth_font_reading_TFT/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Unicode_test/data/Latin-Hiragana-24.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Unicode_test/data/Final-Frontier-28.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Unicode_test/data/Unicode-Test-72.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Unicode_test/Unicode_test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Unicode_test/SPIFFS_functions.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_4/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_4/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_4/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_4/Font_Demo_4.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_3/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_3/data/NotoSansMonoSCB20.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_3/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_3/Font_Demo_3.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_3/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Print_Smooth_Font/data/Final-Frontier-28.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Print_Smooth_Font/Print_Smooth_Font.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_2/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_2/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_2/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_2/Font_Demo_2.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Smooth_font_gradient/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Smooth_font_gradient/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Smooth_font_gradient/Smooth_font_gradient.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_1/Font_Demo_1.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_1/data/NotoSansBold36.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_1/data/NotoSansBold15.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SPIFFS/Font_Demo_1/Notes.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SD_Card/ESP32_Smooth_Font_SD/data/Final-Frontier-28.vlw
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Smooth Fonts/SD_Card/ESP32_Smooth_Font_SD/ESP32_Smooth_Font_SD.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Test and diagnostics/Test_Touch_Controller/Test_Touch_Controller.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Test and diagnostics/Colour_Test/Colour_Test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Test and diagnostics/Read_User_Setup/Read_User_Setup.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/Test and diagnostics/TFT_ReadWrite_Test/TFT_ReadWrite_Test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_Print_Test/TFT_Print_Test.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_Padding_demo/TFT_Padding_demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_graphicstest_one_lib/TFT_graphicstest_one_lib.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/Cellular_Automata/Cellular_Automata.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_flash_jpg/jpeg2.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_flash_jpg/jpeg3.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_flash_jpg/jpeg1.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_flash_jpg/TFT_flash_jpg.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_flash_jpg/jpeg4.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_Char_times/TFT_Char_times.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_Ellipse/TFT_Ellipse.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/Graph_2/Graph_2.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_ring_meter/Alert.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_ring_meter/TFT_ring_meter.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_Rainbow480/TFT_Rainbow480.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_Meter_4/TFT_Meter_4.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_String_Align/TFT_String_Align.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/Touch_Controller_Demo/Touch_Controller_Demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/UTFT_Demo_480x320/UTFT_Demo_480x320.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/Free_Font_Demo/Free_Font_Demo.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/Free_Font_Demo/Free_Fonts.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/Demo_3D_cube/Demo_3D_cube.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/Keypad_480x320/Keypad_480x320.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/480 x 320/TFT_Meters/TFT_Meters.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/PNG Images/LittleFS_PNG_DMA/LittleFS_PNG_DMA.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/PNG Images/LittleFS_PNG_DMA/PNG_FS_Support.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/PNG Images/LittleFS_PNG/LittleFS_PNG.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/PNG Images/LittleFS_PNG/PNG_FS_Support.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/PNG Images/Flash_transparent_PNG/png_support.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/PNG Images/Flash_transparent_PNG/Flash_transparent_PNG.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/PNG Images/Flash_transparent_PNG/SpongeBob.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/PNG Images/Flash_PNG/panda.h
+firmware/.pio/libdeps/ir/TFT_eSPI/examples/PNG Images/Flash_PNG/Flash_PNG.ino
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup0_Sprite.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup70h_ESP32_S3_GC9A01.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup204_ESP32_TouchDown.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup302_Waveshare_ESP32S3_GC9A01.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup209_LilyGo_T_Dongle_S3.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup70b_ESP32_S3_ILI9341.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup105_RP2040_ST7796_16bit_parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup11_RPi_touch_ILI9486.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup212_LilyGo_T_PicoPro.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup60_RP2040_ILI9341.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup70_ESP32_S2_ILI9341.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup70d_ILI9488_S3_Parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup210_LilyGo_T_Embed_S3.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup60_RP2040_RPI_MHS.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup51_LilyPi_ILI9481.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup17_ePaper.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup1_ILI9341.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup16_ILI9488_Parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup301_BW16_ST7735.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup27_RPi_ST7796_ESP32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup203_ST7789.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup31_ST7796_Parallel_STM32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup42_ILI9341_ESP32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/User_Custom_Fonts.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup24_ST7789.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup207_LilyGo_T_HMI.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup4_S6D02A1.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup8_ILI9163_128x128.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup251_ESP32_S3_Box.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup211_LilyGo_T_QT_Pro_S3.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup14_ILI9341_Parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup25_TTGO_T_Display.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup107_RP2040_ILI9341_16bit_parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup30_ILI9341_Parallel_STM32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup103_RP2040_ILI9486_parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup18_ST7789.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup12_M5Stack_Basic_Core.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup106_RP2040_ILI9481_16bit_parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup7_ST7735_128x128.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup250_ESP32_S3_Box_Lite.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup205_ESP32_TouchDown_S3.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup2_ST7735.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup32_ILI9341_STM32F103.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup202_SSD1351_128.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup135_ST7789.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup10_RPi_touch_ILI9486.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup22_TTGO_T4.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup61_RP2040_ILI9341_PIO_SPI.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup33_RPi_ILI9486_STM32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup102_RP2040_ILI9341_parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup137_LilyGo_TDisplay_RP2040.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup62_RP2040_Nano_Connect_ILI9341.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup66_Seeed_XIAO_Round.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup70c_ESP32_C3_ILI9341.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup72_ESP32_ST7789_172x320.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup108_RP2040_ST7735.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup26_TTGO_T_Wristband.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup200_GC9A01.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup43_ST7735.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup35_ILI9341_STM32_Port_Bus.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup213_LilyGo_T_Beam_Shield.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup52_LilyPi_ST7796.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup104_RP2040_ST7796_parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup50_SSD1963_Parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup206_LilyGo_T_Display_S3.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup6_RPi_Wr_ILI9486.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup28_RPi_ST7796_ESP8266.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup15_HX8357D.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup29b_ILI9341_STM32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup201_WT32_SC01.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup21_ILI9488.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup13_ILI9481_Parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup23_TTGO_TM.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup5_RPi_ILI9486.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup47_ST7735.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup19_RM68140_Parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup29_ILI9341_STM32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup45_TTGO_T_Watch.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup70f_ESP32_S2_ST7735.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup136_LilyGo_TTV.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup34_ILI9481_Parallel_STM32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup3_ILI9163.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup101_RP2040_ILI9481_parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup20_ILI9488.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup22_TTGO_T4_v1.3.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup138_Pico_Explorer_Base_RP2040_ST7789.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup36_RPi_touch_ST7796.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup46_GC9A01_ESP32.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/SetupX_Template.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup71_ESP32_S2_ST7789.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup44_TTGO_CameraPlus.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup100_RP2040_ILI9488_parallel.h
+firmware/.pio/libdeps/ir/TFT_eSPI/User_Setups/Setup9_ST7735_Overlap.h
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/library.properties
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/examples/Example8_SPO2/License.ino
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/examples/Example8_SPO2/Example8_SPO2.ino
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/examples/Example6_FIFO_Readings/Example6_FIFO_Readings.ino
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/examples/Example1_Basic_Readings/Example1_Basic_Readings.ino
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/examples/Example9_RateTesting/Example9_RateTesting.ino
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/examples/Example5_HeartRate/License.ino
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/examples/Example5_HeartRate/Example5_HeartRate.ino
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/examples/Example3_Temperature_Sense/Example3_Temperature_Sense.ino
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/examples/Example7_Basic_Readings_Interrupts/Example7_Basic_Readings_Interrupts.ino
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/examples/Example2_Presence_Sensing/Example2_Presence_Sensing.ino
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/examples/Example4_HeartBeat_Plotter/Example4_HeartBeat_Plotter.ino
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/.gitattributes
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/.piopm
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/LICENSE.md
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/README.md
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/src/spo2_algorithm.cpp
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/src/MAX30105.h
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/src/heartRate.h
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/src/heartRate.cpp
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/src/MAX30105.cpp
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/src/spo2_algorithm.h
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/keywords.txt
+firmware/.pio/libdeps/ir/SparkFun MAX3010x Pulse and Proximity Sensor Library/.gitignore
+firmware/.pio/build/project.checksum
+firmware/.pio/build/ir/idedata.json
+firmware/.pio/build/ir/src/main-screen-dump.cpp.d
+firmware/.pio/build/ir/src/main-screen-dump.cpp.o
+firmware/.pio/build/ir/lib031/SPI/SPI.cpp.d
+firmware/.pio/build/ir/lib031/SPI/SPI.cpp.o
+firmware/.pio/build/ir/lib031/libSPI.a
+firmware/.pio/build/ir/libcea/FS/vfs_api.cpp.d
+firmware/.pio/build/ir/libcea/FS/vfs_api.cpp.o
+firmware/.pio/build/ir/libcea/FS/FS.cpp.d
+firmware/.pio/build/ir/libcea/FS/FS.cpp.o
+firmware/.pio/build/ir/libcea/libFS.a
+firmware/.pio/build/ir/libc11/SPIFFS/SPIFFS.cpp.d
+firmware/.pio/build/ir/libc11/SPIFFS/SPIFFS.cpp.o
+firmware/.pio/build/ir/libc11/libSPIFFS.a
+firmware/.pio/build/ir/lib344/LittleFS/LittleFS.cpp.d
+firmware/.pio/build/ir/lib344/LittleFS/LittleFS.cpp.o
+firmware/.pio/build/ir/lib344/libLittleFS.a
+firmware/.pio/build/ir/lib7cb/TFT_eSPI/TFT_eSPI.cpp.d
+firmware/.pio/build/ir/lib7cb/TFT_eSPI/TFT_eSPI.cpp.o
+firmware/.pio/build/ir/lib7cb/libTFT_eSPI.a
+firmware/.pio/build/ir/lib4e0/Wire/Wire.cpp.d
+firmware/.pio/build/ir/lib4e0/Wire/Wire.cpp.o
+firmware/.pio/build/ir/lib4e0/libWire.a
+firmware/.pio/build/ir/libd5d/SparkFun MAX3010x Pulse and Proximity Sensor Library/heartRate.cpp.d
+firmware/.pio/build/ir/libd5d/SparkFun MAX3010x Pulse and Proximity Sensor Library/heartRate.cpp.o
+firmware/.pio/build/ir/libd5d/SparkFun MAX3010x Pulse and Proximity Sensor Library/MAX30105.cpp.d
+firmware/.pio/build/ir/libd5d/SparkFun MAX3010x Pulse and Proximity Sensor Library/MAX30105.cpp.o
+firmware/.pio/build/ir/libd5d/SparkFun MAX3010x Pulse and Proximity Sensor Library/spo2_algorithm.cpp.d
+firmware/.pio/build/ir/libd5d/SparkFun MAX3010x Pulse and Proximity Sensor Library/spo2_algorithm.cpp.o
+firmware/.pio/build/ir/libd5d/libSparkFun MAX3010x Pulse and Proximity Sensor Library.a
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Activations.cpp.d
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Activations.cpp.o
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Buffer.cpp.d
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Buffer.cpp.o
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Dense.cpp.d
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Dense.cpp.o
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Convolution.cpp.d
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Convolution.cpp.o
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Params.cpp.d
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Params.cpp.o
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Quant.cpp.d
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Quant.cpp.o
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Status.cpp.d
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Status.cpp.o
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Graph.cpp.d
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Graph.cpp.o
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Stream.cpp.d
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Stream.cpp.o
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2File.cpp.d
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2File.cpp.o
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Tensor.cpp.d
+firmware/.pio/build/ir/lib5c6/Noodle2/Noodle2Tensor.cpp.o
+firmware/.pio/build/ir/lib5c6/libNoodle2.a
+firmware/.pio/build/ir/lib24a/YAPID/yapid.cpp.d
+firmware/.pio/build/ir/lib24a/YAPID/yapid.cpp.o
+firmware/.pio/build/ir/lib24a/libYAPID.a
+firmware/.pio/build/ir/FrameworkArduino/FirmwareMSC.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/FirmwareMSC.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/HWCDC.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/HWCDC.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/FunctionalInterrupt.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/FunctionalInterrupt.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/Esp.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/Esp.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/HardwareSerial.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/HardwareSerial.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/IPAddress.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/IPAddress.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/IPv6Address.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/IPv6Address.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/MD5Builder.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/MD5Builder.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/Print.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/Print.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/USB.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/USB.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/StreamString.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/StreamString.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/USBCDC.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/USBCDC.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/Stream.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/Stream.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/USBMSC.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/USBMSC.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/WMath.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/WMath.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/cbuf.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/cbuf.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/Tone.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/Tone.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-adc.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-adc.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-bt.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-bt.c.o
+firmware/.pio/build/ir/FrameworkArduino/base64.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/base64.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-dac.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-dac.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-cpu.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-cpu.c.o
+firmware/.pio/build/ir/FrameworkArduino/WString.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/WString.cpp.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-gpio.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-gpio.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-i2c.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-i2c.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-i2c-slave.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-i2c-slave.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-matrix.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-matrix.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-ledc.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-ledc.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-psram.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-psram.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-rgb-led.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-rgb-led.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-misc.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-misc.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-rmt.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-rmt.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-sigmadelta.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-sigmadelta.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-time.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-time.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-tinyusb.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-tinyusb.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-timer.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-timer.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-touch.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-touch.c.o
+firmware/.pio/build/ir/FrameworkArduino/libb64/cdecode.c.d
+firmware/.pio/build/ir/FrameworkArduino/libb64/cdecode.c.o
+firmware/.pio/build/ir/FrameworkArduino/libb64/cencode.c.d
+firmware/.pio/build/ir/FrameworkArduino/libb64/cencode.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-spi.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-spi.c.o
+firmware/.pio/build/ir/FrameworkArduino/firmware_msc_fat.c.d
+firmware/.pio/build/ir/FrameworkArduino/firmware_msc_fat.c.o
+firmware/.pio/build/ir/FrameworkArduino/stdlib_noniso.c.d
+firmware/.pio/build/ir/FrameworkArduino/stdlib_noniso.c.o
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-uart.c.d
+firmware/.pio/build/ir/FrameworkArduino/wiring_pulse.c.d
+firmware/.pio/build/ir/FrameworkArduino/esp32-hal-uart.c.o
+firmware/.pio/build/ir/FrameworkArduino/wiring_pulse.c.o
+firmware/.pio/build/ir/FrameworkArduino/wiring_shift.c.d
+firmware/.pio/build/ir/FrameworkArduino/wiring_shift.c.o
+firmware/.pio/build/ir/FrameworkArduino/main.cpp.d
+firmware/.pio/build/ir/FrameworkArduino/main.cpp.o
+firmware/.pio/build/ir/.sconsign314.dblite
+firmware/.pio/build/ir/libFrameworkArduino.a
+firmware/.vscode/launch.json
+firmware/.vscode/c_cpp_properties.json
+firmware/.vscode/extensions.json

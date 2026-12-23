@@ -1,0 +1,7 @@
+{
+  "name": "YAPID",
+  "version": "0.0.6",
+  "build": {
+    "srcDir": "src"
+  }
+}

@@ -1,0 +1,1 @@
+Only plot_sppg_heatmap.py was supplied; no actual sample-aligned INT8-logit CSV was present. The 47 files in ../data-examples contain raw RED and IR ADC data. Capture a real example with the recorder and document its model identity. No fabricated outputs are included.

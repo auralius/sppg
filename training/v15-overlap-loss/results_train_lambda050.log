@@ -1,0 +1,17 @@
+FP32 checkpoint vs notebook test vector max sigmoid difference: 4.470348358154297e-07
+TRAIN DATA v15 4-case generator fingerprints: {'train_X_sha256': '627f3be32ecec3b87a541794c8447958ac57b93396543b31d18ed0ac2fd1c90c', 'train_Y_sha256': 'ab30db32fb866f95cd2b9059622bc89174db672cea4a15400c2e0ac08937349b', 'val_X_sha256': '9ff280c6caa3cf92a2e76003ae4fcd87a04971fa2f3db85a0f16f6b2c3b2f8a7', 'val_Y_sha256': '655d9a9141a8636fcd3be1028dd00405ca51e27508acb2795de8182aafb0545d'}
+Training windows: 1800 validation windows: 600 train cases: {'dual': 600, 'weak': 465, 'systolic_only': 525, 'noise_only': 210}
+Original FP32 validation: total=0.66726 BCE=0.62683 overlap=0.08086 {'dual': 0.75709, 'weak': 0.77098, 'systolic_only': 0.48868, 'noise_only': 0.38785}
+FP32 1/6 train=0.64823 val_obj=0.61046 val_BCE=0.58677 overlap=0.04739 groups={'dual': 0.78282, 'weak': 0.78173, 'systolic_only': 0.39053, 'noise_only': 0.23631} elapsed=0.7s
+FP32 2/6 train=0.62371 val_obj=0.59902 val_BCE=0.57620 overlap=0.04564 groups={'dual': 0.77665, 'weak': 0.77505, 'systolic_only': 0.38086, 'noise_only': 0.205} elapsed=0.6s
+FP32 3/6 train=0.61394 val_obj=0.59128 val_BCE=0.57093 overlap=0.04070 groups={'dual': 0.78156, 'weak': 0.78304, 'systolic_only': 0.36603, 'noise_only': 0.17422} elapsed=0.6s
+FP32 4/6 train=0.60748 val_obj=0.58598 val_BCE=0.56631 overlap=0.03933 groups={'dual': 0.77802, 'weak': 0.77688, 'systolic_only': 0.36324, 'noise_only': 0.16486} elapsed=0.6s
+FP32 5/6 train=0.60269 val_obj=0.58322 val_BCE=0.56545 overlap=0.03554 groups={'dual': 0.78554, 'weak': 0.78785, 'systolic_only': 0.35296, 'noise_only': 0.14537} elapsed=0.7s
+FP32 6/6 train=0.59893 val_obj=0.58033 val_BCE=0.56215 overlap=0.03637 groups={'dual': 0.78084, 'weak': 0.78134, 'systolic_only': 0.35382, 'noise_only': 0.14066} elapsed=0.7s
+QAT 1/6 train=0.59947 val_obj=0.58183 val_BCE=0.56477 overlap=0.03413 groups={'dual': 0.78958, 'weak': 0.7899, 'systolic_only': 0.35073, 'noise_only': 0.13152} elapsed=0.9s
+QAT 2/6 train=0.59815 val_obj=0.58150 val_BCE=0.56373 overlap=0.03554 groups={'dual': 0.78549, 'weak': 0.78712, 'systolic_only': 0.35291, 'noise_only': 0.13317} elapsed=0.8s
+QAT 3/6 train=0.59678 val_obj=0.57977 val_BCE=0.56195 overlap=0.03564 groups={'dual': 0.782, 'weak': 0.78382, 'systolic_only': 0.35353, 'noise_only': 0.13235} elapsed=0.9s
+QAT 4/6 train=0.59569 val_obj=0.57849 val_BCE=0.56117 overlap=0.03464 groups={'dual': 0.78296, 'weak': 0.78409, 'systolic_only': 0.35129, 'noise_only': 0.12894} elapsed=0.9s
+QAT 5/6 train=0.59510 val_obj=0.57807 val_BCE=0.56101 overlap=0.03410 groups={'dual': 0.78377, 'weak': 0.78693, 'systolic_only': 0.34948, 'noise_only': 0.12518} elapsed=0.8s
+QAT 6/6 train=0.59407 val_obj=0.57829 val_BCE=0.56138 overlap=0.03384 groups={'dual': 0.78525, 'weak': 0.7877, 'systolic_only': 0.34947, 'noise_only': 0.12288} elapsed=0.9s
+EXPORT COMPLETE parameter_bytes= 10304 golden= 3
