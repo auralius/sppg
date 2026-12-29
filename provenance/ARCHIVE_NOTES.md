@@ -26,4 +26,4 @@ Private archival consolidation of the supplied SPPG(3).zip and historical v15, v
 - No actual logit CSV in supplied archive: capture independent annotated continuous recordings using the recorder.
 - No new ESP32 build, flash, training run or physiological validation was performed. Golden-vector exactness verifies numerical outputs only.
 
-This archive includes raw biological signals and public database files; review consent/licensing before publicly distributing the full archive.
+The raw PPG recordings in data-examples/ were collected from the __repository maintainer__ and are voluntarily shared for research and educational purposes. Files obtained from public databases remain subject to their respective original licensing and redistribution terms, which should be reviewed before distributing the full archive.
