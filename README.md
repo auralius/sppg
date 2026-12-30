@@ -2,22 +2,15 @@
 
 SPPG is a research and teaching platform for real-time photoplethysmography (PPG) acquisition, neural-network-based pulse landmark detection, and visualization on low-cost microcontrollers.
 
+<p align="center">
+    <img src="assets/sppg_setup.png" alt="Descriptive alt text" width="400" />
+</p>
+
 At its core is **PeakNet**, a lightweight, anchor-free, one-dimensional convolutional neural network (CNN) that estimates the locations of systolic (S) and diastolic (D) landmarks directly from PPG signals. PeakNet runs entirely on an ESP32 using the **Noodle2** INT8 inference engine, without requiring a cloud service or an external computer for live inference.
 
-![SPPG setup](assets/sppg_setup.png)
+## Demonstration
 
 https://github.com/user-attachments/assets/a6d0cf26-5b67-4a07-a3ce-b883c2bfbba3
-
-## Consolidated research archive — 24 December 2026
-
-- [Firmware](firmware/README.md): SD logit recorder, screenshot variant, Noodle2/YAPID, matching model export, and historical patches/tests.
-- firmware-release/: original compiled paper-screenshot firmware, not a rebuilt recorder image.
-- data-examples/: 47 raw PPG recordings. The logit-output example folder contains the plotter only.
-- [Training](training/README.md): v15 overlap ablation; v18 real-data fine-tuning and experimental v2 branch; v19 all nine runs; v20 all twelve runs; both model candidates.
-- tools/synthetic-example/: standalone equation-based generator and its example outputs.
-- [Archive notes](provenance/ARCHIVE_NOTES.md): provenance, known discrepancies, and verification.
-
-**Model identity and manuscript caveat:** The verified supplied model is v20 B-1009 (10% nominal filter augmentation, 25% public data). The archived manuscript says 50% filter augmentation and no prewarping, while the supplied firmware has explicit prewarping. The paper is preserved unchanged. Reconcile the two discrepancies before asserting that the paper precisely describes this firmware. D-1009 has not been silently substituted or flashed.
 
 ## Main features
 
@@ -166,10 +159,6 @@ Since the CSV does not contain the filter history preceding BOOT, offline initia
 - Extraction of pulse morphology and timing features for future physiological research.
 - Exploration of distributed CNN inference and custom network partitioning using Noodle2.
 
-Threshold selection should use validation recordings; final performance should be assessed on separate test recordings. Samples with missing inference coverage should be handled explicitly rather than treated as negative detections.
 
-## Project status
-
-The supplied November 2026 firmware header and compiled screenshot binary match **v20 B-1009** (10% nominal filter augmentation). D-1009 (50%) is preserved separately. The default source is the SD logit recorder recovered from the supplied backup; the original compiled screenshot variant is preserved under firmware-release/. The portable recording and confidence-mapping helpers have undergone host-side tests. Full on-device validation of the extended recorder and independent quantitative landmark evaluation remain research tasks.
 
 SPPG is intended for embedded AI research, signal-processing education, and experimental PPG analysis. It is **not a clinically validated medical device** and is not intended for diagnosis or patient monitoring.
