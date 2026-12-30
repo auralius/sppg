@@ -10,7 +10,9 @@ At its core is **PeakNet**, a lightweight, anchor-free, one-dimensional convolut
 
 ## Demonstration
 
-https://github.com/user-attachments/assets/a6d0cf26-5b67-4a07-a3ce-b883c2bfbba3
+<p align="center">
+    <img src="assets/sppg-demo.gif" alt="Descriptive alt text" width="400" />
+</p>
 
 ## Main features
 
