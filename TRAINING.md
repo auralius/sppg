@@ -328,14 +328,14 @@ A controls for additional optimization on the original domains, not for the orig
 
 ## 15. Masked BCE and custom temporal overlap loss
 
-Let $y_{b,c,t}$ be a Gaussian target, $m_{b,c,t}\in\{0,1\}$ its supervision mask, and $p_{b,c,t}=\operatorname{sigmoid}(o_{b,c,t})$, where $c\in\{S,D\}$. Define $n_{b,c}=\sum_t m_{b,c,t}$. The classification objective is the mean of masked, target-weighted BCE over the window-channel pairs for which $n_{b,c}>0$:
+Let $y_{b,c,t}$ be a Gaussian target, $m_{b,c,t}\in\lbrace 0,1\rbrace$ its supervision mask, and $p_{b,c,t}=\mathrm{sigmoid}(o_{b,c,t})$, where $c\in\lbrace S,D\rbrace$. Define $n_{b,c}=\sum_t m_{b,c,t}$. The classification objective is the mean of masked, target-weighted BCE over the window-channel pairs for which $n_{b,c}>0$:
 
 $$
-\ell_{b,c}=\frac{\sum_t m_{b,c,t}(1+9y_{b,c,t})\,\operatorname{BCEWithLogits}(o_{b,c,t},y_{b,c,t})}{n_{b,c}},\qquad n_{b,c}>0.
+\ell_{b,c}=\frac{\sum_t m_{b,c,t}(1+9y_{b,c,t})\,\mathrm{BCEWithLogits}(o_{b,c,t},y_{b,c,t})}{n_{b,c}},\qquad n_{b,c}>0.
 $$
 
 $$
-\mathcal L_{\mathrm{BCE}}=\operatorname{mean}_{b,c:n_{b,c}>0}\ell_{b,c}.
+\mathcal L_{\mathrm{BCE}}=\mathrm{mean}_{b,c:n_{b,c}>0}\ell_{b,c}.
 $$
 
 The custom soft exclusion penalty uses max pooling over a 17-sample neighborhood (±8 samples, or ±80 ms at 100 Hz):
@@ -345,7 +345,7 @@ q_{b,t}=\max_{j\in[\max(0,t-8),\min(255,t+8)]}p_{b,S,j}.
 $$
 
 $$
-\mathcal L_{\mathrm{overlap}}=\operatorname{mean}_{b:n_{b,D}>0}\left[\frac{\sum_t m_{b,D,t}\,(1-y_{b,D,t})\,p_{b,D,t}\,q_{b,t}}{n_{b,D}}\right].
+\mathcal L_{\mathrm{overlap}}=\mathrm{mean}_{b:n_{b,D}>0}\left[\frac{\sum_t m_{b,D,t}\,(1-y_{b,D,t})\,p_{b,D,t}\,q_{b,t}}{n_{b,D}}\right].
 $$
 
 The total training loss is:
