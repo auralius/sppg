@@ -14,7 +14,6 @@ https://github.com/user-attachments/assets/a6d0cf26-5b67-4a07-a3ce-b883c2bfbba3
 - firmware-release/: original compiled paper-screenshot firmware, not a rebuilt recorder image.
 - data-examples/: 47 raw PPG recordings. The logit-output example folder contains the plotter only.
 - [Training](training/README.md): v15 overlap ablation; v18 real-data fine-tuning and experimental v2 branch; v19 all nine runs; v20 all twelve runs; both model candidates.
-- paper/: original five-page A4 manuscript source, figures and PDFs.
 - tools/synthetic-example/: standalone equation-based generator and its example outputs.
 - [Archive notes](provenance/ARCHIVE_NOTES.md): provenance, known discrepancies, and verification.
 
